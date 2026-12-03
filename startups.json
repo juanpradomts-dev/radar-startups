@@ -1,0 +1,2999 @@
+{
+ "revisado": "2026-12-03",
+ "nota": "Catálogo editorial. Cada ronda e hito lleva la URL de la nota que lo reporta; sin fuente no se incluye. etapa = la de la última ronda o hecho verificable. claves y contexto: expresiones regulares sobre texto en minúsculas y sin tildes.",
+ "sectores": {
+  "fintech": {
+   "nombre": "Finanzas y pagos",
+   "corto": "Fintech"
+  },
+  "salud": {
+   "nombre": "Salud y bienestar",
+   "corto": "Salud"
+  },
+  "educacion": {
+   "nombre": "Educación",
+   "corto": "Educación"
+  },
+  "logistica": {
+   "nombre": "Logística y movilidad",
+   "corto": "Logística"
+  },
+  "agro": {
+   "nombre": "Agro y alimentos",
+   "corto": "Agro y alimentos"
+  },
+  "comercio": {
+   "nombre": "Comercio y consumo",
+   "corto": "Comercio"
+  },
+  "clima": {
+   "nombre": "Clima y energía",
+   "corto": "Clima y energía"
+  },
+  "software": {
+   "nombre": "IA y software para empresas",
+   "corto": "IA y software"
+  }
+ },
+ "etapas": {
+  "escala": {
+   "nombre": "Escala",
+   "corto": "Escala",
+   "detalle": "Serie B o más, comprada o en bolsa"
+  },
+  "serie_a": {
+   "nombre": "Serie A",
+   "corto": "Serie A",
+   "detalle": "Primera ronda grande de crecimiento"
+  },
+  "semilla": {
+   "nombre": "Semilla",
+   "corto": "Semilla",
+   "detalle": "Primera ronda con inversionistas"
+  },
+  "presemilla": {
+   "nombre": "Pre-semilla",
+   "corto": "Pre-semilla",
+   "detalle": "Fondos concursables, aceleradoras o sin ronda pública"
+  }
+ },
+ "carreras": {
+  "ing-industrial": "Ingeniería Industrial",
+  "ing-sistemas": "Ingeniería de Sistemas y Software",
+  "ing-electronica": "Ingeniería Electrónica y Mecatrónica",
+  "ing-ambiental": "Ingeniería Ambiental",
+  "ing-civil": "Ingeniería Civil y Arquitectura",
+  "agro": "Agronomía y Agroindustria",
+  "negocios": "Administración y Negocios",
+  "economia": "Economía, Finanzas y Contabilidad",
+  "marketing": "Marketing y Comunicación",
+  "derecho": "Derecho y Ciencia Política",
+  "salud": "Medicina y Ciencias de la Salud",
+  "psicologia": "Psicología",
+  "educacion": "Educación",
+  "biologia": "Biología y Ciencias del Mar",
+  "turismo": "Turismo, Hotelería y Gastronomía"
+ },
+ "paises": {
+  "PE": "Perú",
+  "MX": "México",
+  "BR": "Brasil",
+  "CO": "Colombia",
+  "CL": "Chile",
+  "AR": "Argentina",
+  "UY": "Uruguay",
+  "EC": "Ecuador",
+  "US": "Estados Unidos",
+  "GB": "Reino Unido",
+  "CA": "Canadá",
+  "DE": "Alemania",
+  "FR": "Francia",
+  "ES": "España",
+  "IN": "India",
+  "CN": "China",
+  "SE": "Suecia",
+  "IL": "Israel"
+ },
+ "startups": [
+  {
+   "id": "culqi",
+   "nombre": "Culqi",
+   "pais": "PE",
+   "sector": "fintech",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2013,
+   "que_hace": "Pasarela de pagos digital para que cualquier negocio cobre sus ventas por internet.",
+   "web": "https://culqi.com/",
+   "rondas": [
+    {
+     "fecha": "2018-12",
+     "tipo": "Inversión estratégica (Krealo, Credicorp)",
+     "monto_usd": null,
+     "inversionistas": [
+      "Krealo (Credicorp)"
+     ],
+     "fuente": "https://infomercado.pe/credicorp-adquiere-parte-del-accionariado-de-fintech-culqi/"
+    }
+   ],
+   "bing": [
+    "Culqi pasarela de pagos"
+   ],
+   "claves": [
+    "\\bculqi\\b"
+   ],
+   "contexto": [
+    "pagos",
+    "fintech",
+    "peru",
+    "credicorp"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-sistemas",
+    "negocios",
+    "economia"
+   ],
+   "fuente_ficha": "https://infomercado.pe/credicorp-adquiere-parte-del-accionariado-de-fintech-culqi/",
+   "nota": "Etapa 'escala' es criterio editorial: Credicorp (via Krealo) compro parte del accionariado; porcentaje y monto no reportados. Fecha de la nota: la pagina indica 17-12-2018; otro buscador mostraba actualizacion 2020-05."
+  },
+  {
+   "id": "kambista",
+   "nombre": "Kambista",
+   "pais": "PE",
+   "sector": "fintech",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2016,
+   "que_hace": "Casa de cambio online: compra y vende dólares con tipo de cambio competitivo desde el celular.",
+   "web": "https://kambista.com/",
+   "rondas": [
+    {
+     "fecha": "2017",
+     "tipo": "Semilla (25% del capital)",
+     "monto_usd": null,
+     "inversionistas": [],
+     "fuente": "https://gestion.pe/g-de-gestion/reportaje/kambista-y-dolares-que-paso-con-la-primera-casa-de-cambio-online-y-daniel-bonifaz-ecosistema-fintech-noticia/"
+    }
+   ],
+   "bing": [
+    "Kambista"
+   ],
+   "claves": [
+    "\\bkambista\\b"
+   ],
+   "contexto": [
+    "cambio",
+    "dolares",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://gestion.pe/g-de-gestion/reportaje/kambista-y-dolares-que-paso-con-la-primera-casa-de-cambio-online-y-daniel-bonifaz-ecosistema-fintech-noticia/",
+   "nota": "Gestion (2026-03-19): unica ronda relevante en 2017 por 25% del capital; sin monto ni inversionistas publicos; rentable desde 2018 y autofinanciada."
+  },
+  {
+   "id": "rextie",
+   "nombre": "Rextie",
+   "pais": "PE",
+   "sector": "fintech",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2016,
+   "que_hace": "Casa de cambio digital para personas y empresas; también ofrece factoring y pagos.",
+   "web": "https://www.rextie.com/",
+   "rondas": [
+    {
+     "fecha": "2023-08",
+     "tipo": "Inversión estratégica (Citi ISI)",
+     "monto_usd": null,
+     "inversionistas": [
+      "Citi (Institutional Strategic Investments)"
+     ],
+     "fuente": "https://forbes.pe/negocios/2023-08-24/citi-compra-una-participacion-en-la-fintech-peruana-de-cambio-de-divisas-rextie"
+    }
+   ],
+   "bing": [
+    "Rextie"
+   ],
+   "claves": [
+    "\\brextie\\b"
+   ],
+   "contexto": [
+    "cambio",
+    "divisas",
+    "peru",
+    "fintech"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2023-08-24/citi-compra-una-participacion-en-la-fintech-peruana-de-cambio-de-divisas-rextie",
+   "nota": "Primera inversion de Citi en una fintech de LatAm; monto confidencial. Forbes menciona que en 2023 buscaba una Serie A de US$3 M; no hay fuente de que cerrara, por eso la etapa queda en 'semilla'."
+  },
+  {
+   "id": "prestamype",
+   "nombre": "Prestamype",
+   "pais": "PE",
+   "sector": "fintech",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2017,
+   "que_hace": "Préstamos con garantía y factoring para micro y pequeñas empresas, más cambio de divisas.",
+   "web": "https://www.prestamype.com/",
+   "rondas": [
+    {
+     "fecha": "2026-03",
+     "tipo": "Ronda puente + línea de crédito",
+     "monto_usd": 2000000,
+     "inversionistas": [
+      "ALIVE Ventures",
+      "Oikocredit",
+      "Salkantay Ventures",
+      "Lendable (crédito US$25 M)"
+     ],
+     "fuente": "https://latamlist.com/prestamype-raises-27m-in-equity-and-debt/"
+    },
+    {
+     "fecha": "2023-08",
+     "tipo": "Pre-Serie A",
+     "monto_usd": 5000000,
+     "inversionistas": [
+      "ALIVE Ventures",
+      "Oikocredit",
+      "Salkantay Ventures",
+      "Inca Ventures",
+      "AVP"
+     ],
+     "fuente": "https://www.bloomberglinea.com/latinoamerica/peru/esta-fintech-peruana-sigue-creciendo-en-medio-de-la-desaceleracion-del-sector-en-latam/"
+    }
+   ],
+   "bing": [
+    "Prestamype"
+   ],
+   "claves": [
+    "\\bprestamype\\b",
+    "\\bprestapyme\\b"
+   ],
+   "contexto": [
+    "fintech",
+    "peru",
+    "factoring",
+    "prestamos"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://latamlist.com/prestamype-raises-27m-in-equity-and-debt/",
+   "nota": "La ronda de 2026 suma US$27 M: solo US$2 M son capital; US$25 M son deuda (Lendable). Prestapyme (El Referente, 2023-09-14, https://elreferente.es/?p=135777) es la misma empresa: misma ronda de US$5 M. El anio 2017 es 'lanzada en 2017' segun LatamList."
+  },
+  {
+   "id": "monnet-payments",
+   "nombre": "Monnet Payments",
+   "pais": "PE",
+   "sector": "fintech",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2020,
+   "que_hace": "Plataforma de cobros y pagos a cuentas por transferencia bancaria para empresas de Latinoamérica.",
+   "web": "https://monnetpayments.com/",
+   "hitos": [
+    {
+     "fecha": "2025-11",
+     "texto": "Compró la fintech chilena ETpay (financiada con préstamos de BCP y Santander)",
+     "fuente": "https://forbes.pe/negocios/2025-11-07/monnet-payments-compro-una-fintech-de-pagos-en-chile-y-abrira-un-hub-en-uruguay/"
+    }
+   ],
+   "bing": [
+    "Monnet Payments"
+   ],
+   "claves": [
+    "\\bmonnet payments?\\b",
+    "\\bmonnet\\b.*(fintech|pagos)"
+   ],
+   "contexto": [
+    "etpay",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-sistemas",
+    "negocios",
+    "economia"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2025-11-07/monnet-payments-compro-una-fintech-de-pagos-en-chile-y-abrira-un-hub-en-uruguay/",
+   "nota": "Autofinanciada (bootstrap) segun Forbes Peru: sin rondas de capital externas reportadas; ingresos US$30 M en 2024. 'presemilla' se usa porque no hay ronda institucional, aunque es una empresa grande. Agregadores listan una semilla de 2021 que no pude verificar."
+  },
+  {
+   "id": "apurata",
+   "nombre": "Apurata",
+   "pais": "PE",
+   "sector": "fintech",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2017,
+   "que_hace": "Financiamiento al instante para compras pequeñas (S/100 a S/1000), en línea y en tiendas.",
+   "web": "https://apurata.com/",
+   "hitos": [
+    {
+     "fecha": "2019",
+     "texto": "Y Combinator, batch Verano 2019",
+     "fuente": "https://www.ycombinator.com/companies/apurata"
+    }
+   ],
+   "bing": [
+    "Apurata fintech Perú"
+   ],
+   "claves": [
+    "\\bapurata\\b"
+   ],
+   "contexto": [
+    "fintech",
+    "peru",
+    "credito"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://www.ycombinator.com/companies/apurata",
+   "nota": "YC indica fundacion 2017; Descubre.vc (no abierto) la fecha en 2016. No encontre nota con monto de ronda abierta; agregadores citan 500 Global y rondas pequenas (sin verificar)."
+  },
+  {
+   "id": "chazki",
+   "nombre": "Chazki",
+   "pais": "PE",
+   "sector": "logistica",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": 2015,
+   "que_hace": "Entregas de última milla para e-commerce y retail en ocho países de Latinoamérica.",
+   "web": "https://www.chazki.com/",
+   "rondas": [
+    {
+     "fecha": "2021-05",
+     "tipo": "Serie A",
+     "monto_usd": 7000000,
+     "inversionistas": [
+      "Talipot Holdings",
+      "Grupo Falabella (minoritario)"
+     ],
+     "fuente": "https://mexicoindustry.com/noticia/chazki-consolida-sus-operaciones-en-mexico-y-recibe-una-inversion-de-7-mdd"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2025-12",
+     "texto": "Plan de llegar a 190 ciudades en 2028; opera en ~50 ciudades y es rentable (EBITDA)",
+     "fuente": "https://forbes.pe/negocios/2025-12-22/asi-es-como-chazki-la-micromultinacional-de-origen-peruano-planea-tener-presencia-en-190-ciudades-en-los-proximos-tres-anos/"
+    }
+   ],
+   "bing": [
+    "Chazki"
+   ],
+   "claves": [
+    "\\bchazki\\b"
+   ],
+   "contexto": [
+    "logistica",
+    "entregas",
+    "ultima milla",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-industrial",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2025-12-22/asi-es-como-chazki-la-micromultinacional-de-origen-peruano-planea-tener-presencia-en-190-ciudades-en-los-proximos-tres-anos/",
+   "nota": "Forbes.co (2021-06-18) dice que la ronda se levanto en abril de 2021 y que Falabella es socio minoritario; CB Insights (no abierto) la lista como semilla de US$1,5 M. Nacio en la Universidad San Pablo de Arequipa."
+  },
+  {
+   "id": "leasy",
+   "nombre": "Leasy",
+   "pais": "PE",
+   "sector": "logistica",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Financia vehículos con opción de compra a conductores de apps de transporte en Perú y México.",
+   "web": "https://leasyauto.com/",
+   "rondas": [
+    {
+     "fecha": "2024-03",
+     "tipo": "Serie A (capital y deuda)",
+     "monto_usd": 28000000,
+     "inversionistas": [
+      "Magma Partners",
+      "Entangle Group",
+      "DeBa Ventures",
+      "Noa Capital",
+      "Grupo CAPEM"
+     ],
+     "fuente": "https://gestion.pe/economia/empresas/fintech-peruana-leasy-levanta-us28-millones-en-financiacion-de-serie-a-empresas-leasy-startup-fintech-innovacion-leasing-uber-noticia/"
+    }
+   ],
+   "bing": [
+    "Leasy fintech Perú",
+    "Leasy leasing conductores Uber"
+   ],
+   "claves": [
+    "\\bleasy\\b.*(peru|mexico|conductor|uber|fintech|vehicul)"
+   ],
+   "contexto": [
+    "conductores",
+    "leasing",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-industrial",
+    "negocios",
+    "economia"
+   ],
+   "fuente_ficha": "https://gestion.pe/economia/empresas/fintech-peruana-leasy-levanta-us28-millones-en-financiacion-de-serie-a-empresas-leasy-startup-fintech-innovacion-leasing-uber-noticia/",
+   "nota": "Los US$28 M mezclan capital y deuda sin desglose (Gestion citando LatamList). Anio de fundacion no encontrado en fuente abierta. Clasificada como logistica/movilidad por su mercado de conductores."
+  },
+  {
+   "id": "crehana",
+   "nombre": "Crehana",
+   "pais": "PE",
+   "sector": "educacion",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2015,
+   "que_hace": "Plataforma de cursos en línea para creativos, tecnología y formación de equipos en empresas.",
+   "web": "https://www.crehana.com/",
+   "rondas": [
+    {
+     "fecha": "2021-08",
+     "tipo": "Serie B",
+     "monto_usd": 70000000,
+     "inversionistas": [
+      "General Atlantic"
+     ],
+     "fuente": "https://www.bloomberglinea.com/2021/08/13/tras-ronda-de-inversion-por-us70-mlls-crehana-apunta-a-consolidarse-en-brasil-hacia-el-2024-entrevista/"
+    }
+   ],
+   "bing": [
+    "Crehana"
+   ],
+   "claves": [
+    "\\bcrehana\\b"
+   ],
+   "contexto": [
+    "cursos",
+    "edtech",
+    "educacion",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "educacion",
+    "marketing",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://www.bloomberglinea.com/2021/08/13/tras-ronda-de-inversion-por-us70-mlls-crehana-apunta-a-consolidarse-en-brasil-hacia-el-2024-entrevista/",
+   "nota": "Serie A previa de US$17,5 M liderada por Mountain Nazca (misma nota). Bloomberg Linea indica que Mexico seria su headquarter principal; fundada en Peru. Sin ronda reportada despues de 2021 en lo que revise."
+  },
+  {
+   "id": "udocz",
+   "nombre": "uDocz",
+   "pais": "PE",
+   "sector": "educacion",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2018,
+   "que_hace": "Plataforma donde universitarios comparten apuntes y resúmenes, con tutor de IA.",
+   "web": "https://www.udocz.com/",
+   "rondas": [
+    {
+     "fecha": "2022-09",
+     "tipo": "Semilla",
+     "monto_usd": 2000000,
+     "inversionistas": [
+      "GSV Ventures",
+      "Salkantay Ventures",
+      "Latitud",
+      "fundadores de Crehana",
+      "ángeles"
+     ],
+     "fuente": "https://forbes.pe/negocios/2022-09-12/la-edtech-peruana-udocz-levanto-us2-millones-con-miras-a-consolidar-su-presencia-en-mexico/"
+    }
+   ],
+   "bing": [
+    "uDocz"
+   ],
+   "claves": [
+    "\\budocz\\b"
+   ],
+   "contexto": [
+    "edtech",
+    "universitarios",
+    "apuntes",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "educacion",
+    "ing-sistemas",
+    "marketing"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2022-09-12/la-edtech-peruana-udocz-levanto-us2-millones-con-miras-a-consolidar-su-presencia-en-mexico/",
+   "nota": "Failory y DF (2026) citan US$1,9-2 M y fundacion 2020; Forbes Peru (fuente mas primaria) dice 2018. Antes de la semilla habia recibido US$300 mil."
+  },
+  {
+   "id": "talently",
+   "nombre": "Talently",
+   "pais": "PE",
+   "sector": "educacion",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2019,
+   "que_hace": "Programa que prepara a desarrolladores latinoamericanos y los coloca en empresas tecnológicas del exterior.",
+   "web": "https://talently.tech/",
+   "rondas": [
+    {
+     "fecha": "2022-06",
+     "tipo": "Semilla",
+     "monto_usd": 3000000,
+     "inversionistas": [
+      "500 Startups Latam",
+      "Alaya Capital",
+      "Salkantay Ventures",
+      "Newtype Ventures",
+      "Potencia Ventures",
+      "Latin Leap"
+     ],
+     "fuente": "https://www.bloomberglinea.com/2022/06/02/peruana-talently-capta-ronda-seed-por-us3m-de-las-mas-grande-para-una-edtech/"
+    }
+   ],
+   "bing": [
+    "Talently edtech"
+   ],
+   "claves": [
+    "\\btalently\\b"
+   ],
+   "contexto": [
+    "edtech",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "educacion",
+    "ing-sistemas",
+    "negocios"
+   ],
+   "fuente_ficha": "https://www.bloomberglinea.com/2022/06/02/peruana-talently-capta-ronda-seed-por-us3m-de-las-mas-grande-para-una-edtech/",
+   "nota": "US$3,7 M (Failory/Contxto) es el acumulado, no la ronda."
+  },
+  {
+   "id": "smart-doctor",
+   "nombre": "Smart Doctor",
+   "pais": "PE",
+   "sector": "salud",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2019,
+   "que_hace": "Telemedicina y programas de salud preventiva para empleados de empresas.",
+   "web": null,
+   "rondas": [
+    {
+     "fecha": "2022-04",
+     "tipo": "Pre-semilla",
+     "monto_usd": 1500000,
+     "inversionistas": [
+      "inversionistas de Europa y EE. UU. (sin nombres)"
+     ],
+     "fuente": "https://www.descubre.vc/smart-doctor"
+    }
+   ],
+   "bing": [
+    "Smart Doctor telemedicina Perú"
+   ],
+   "claves": [
+    "\\bsmart doctor\\b"
+   ],
+   "contexto": [
+    "telemedicina",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "salud",
+    "ing-sistemas",
+    "negocios"
+   ],
+   "fuente_ficha": "https://www.descubre.vc/smart-doctor",
+   "nota": "Fecha 2022-04 segun Descubre (nota relacionada del 18-04-2022); Andina confirma US$1,5 M y que gano StartUp Peru 2018. Web: el dominio que citaba Andina (smartdoctor.la) hoy redirige a un sitio ajeno; no usar. Fundada por medicos piuranos segun Andina."
+  },
+  {
+   "id": "doktuz",
+   "nombre": "Doktuz",
+   "pais": "PE",
+   "sector": "salud",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2015,
+   "que_hace": "Exámenes médicos ocupacionales y app de salud preventiva para empresas.",
+   "web": "https://www.doktuz.com/",
+   "bing": [
+    "Doktuz"
+   ],
+   "claves": [
+    "\\bdoktuz\\b"
+   ],
+   "contexto": [
+    "salud",
+    "ocupacional",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "salud",
+    "ing-industrial",
+    "psicologia"
+   ],
+   "fuente_ficha": "https://infomercado.pe/doktuz-healthtech-peruana-espera-cerrar-el-2023-con-150-empresas-afiliadas-a-su-servicio/",
+   "nota": "Infomercado (2023-06-30): sin rondas previas; buscaba US$1 M y dijo no buscar VC. Doktuz+ nacio en julio de 2022. Alianza de teleconsulta con Kunan Salud."
+  },
+  {
+   "id": "kunan-salud",
+   "nombre": "Kunan Salud",
+   "pais": "PE",
+   "sector": "salud",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Salud digital para empresas: telemedicina, salud mental y nutrición para trabajadores.",
+   "web": "https://kunansalud.com/",
+   "bing": [
+    "Kunan Salud"
+   ],
+   "claves": [
+    "\\bkunan salud\\b",
+    "\\bkunan\\b.*salud"
+   ],
+   "contexto": [
+    "salud",
+    "telemedicina",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "salud",
+    "psicologia",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://andina.pe/agencia/noticia-dia-mundial-de-salud-produce-cofinancio-soluciones-innovadoras-981033.aspx",
+   "nota": "Andina la lista entre soluciones de salud cofinanciadas por Produce/ProInnovate. No encontre monto ni anio de fundacion."
+  },
+  {
+   "id": "tinnitus-peru",
+   "nombre": "Tinnitus Perú",
+   "pais": "PE",
+   "sector": "salud",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Software y sistema biomédico para rehabilitar a pacientes con tinnitus (zumbido en los oídos).",
+   "web": null,
+   "hitos": [
+    {
+     "fecha": "2017",
+     "texto": "Cofinanciada por StartUp Perú (5ª generación, ProInnóvate)",
+     "fuente": "https://andina.pe/agencia/noticia-conoce-las-plataformas-peruanas-orientadas-al-cuidado-de-salud-910988.aspx"
+    },
+    {
+     "fecha": "2021",
+     "texto": "2.º lugar en el concurso Brain Chile (startups más innovadoras de ciencia y tecnología en LatAm)",
+     "fuente": "https://andina.pe/agencia/noticia-conoce-las-plataformas-peruanas-orientadas-al-cuidado-de-salud-910988.aspx"
+    }
+   ],
+   "bing": [
+    "Tinnitus Perú startup"
+   ],
+   "claves": [
+    "\\btinnitus peru\\b"
+   ],
+   "contexto": [
+    "tinnitus",
+    "salud",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "salud",
+    "ing-electronica",
+    "biologia"
+   ],
+   "fuente_ficha": "https://andina.pe/agencia/noticia-conoce-las-plataformas-peruanas-orientadas-al-cuidado-de-salud-910988.aspx",
+   "nota": "Fundada por egresadas de San Marcos y PUCP. Poca visibilidad; sin sitio verificado (usa linktr.ee)."
+  },
+  {
+   "id": "space-ag",
+   "nombre": "Space AG",
+   "pais": "PE",
+   "sector": "agro",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2017,
+   "que_hace": "Usa drones, satélites y software para digitalizar el trabajo en campo de agroexportadoras.",
+   "web": null,
+   "rondas": [
+    {
+     "fecha": "2021-08",
+     "tipo": "Semilla",
+     "monto_usd": null,
+     "inversionistas": [
+      "The Yield Lab",
+      "Winnipeg Capital",
+      "ángeles"
+     ],
+     "fuente": "https://agraria.pe/noticias/startup-peruana-de-agrotecnologia-supera-inversion-de-capita-25157"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-07",
+     "texto": "Entre las startups financiadas por ProInnóvate (nota de Ecosistema Startup)",
+     "fuente": "https://ecosistemastartup.com/?p=94066"
+    }
+   ],
+   "bing": [
+    "Space AG agtech Perú"
+   ],
+   "claves": [
+    "\\bspace ag\\b"
+   ],
+   "contexto": [
+    "agtech",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "agro",
+    "ing-sistemas",
+    "ing-electronica"
+   ],
+   "fuente_ficha": "https://www.portalfruticola.com/?p=481500",
+   "nota": "Agraria.pe: la semilla llevo el capital total invertido a US$1,19 M (no se reporta el monto de la ronda sola). Portal Fruticola (2022-05) dice que esperaba cerrar una Serie A ese anio; no hay fuente de que cerrara. Sitio web no verificado."
+  },
+  {
+   "id": "peruvian-veef",
+   "nombre": "Peruvian Veef",
+   "pais": "PE",
+   "sector": "agro",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2020,
+   "que_hace": "Alimentos 100% vegetales (hamburguesas, anticuchos) vendidos en línea y en tiendas de Lima.",
+   "web": "https://peruvianveef.com/",
+   "rondas": [
+    {
+     "fecha": "2024-05",
+     "tipo": "Pre-semilla",
+     "monto_usd": 320000,
+     "inversionistas": [
+      "Ahimsa Foundation",
+      "Sustainable Food Ventures"
+     ],
+     "fuente": "https://latamlist.com/foodtech-peruvian-veef-lands-280k-in-pre-seed"
+    }
+   ],
+   "bing": [
+    "Peruvian Veef"
+   ],
+   "claves": [
+    "\\bveef\\b"
+   ],
+   "contexto": [
+    "vegano",
+    "plant based",
+    "alimentos",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "agro",
+    "ing-industrial",
+    "biologia",
+    "negocios"
+   ],
+   "fuente_ficha": "https://latamlist.com/foodtech-peruvian-veef-lands-280k-in-pre-seed",
+   "nota": "El titular de LatamList dice US$320 mil y su URL dice 280k; Forbes Peru (snippet) habla de ~US$280 mil. Se uso 320000, la cifra del cuerpo."
+  },
+  {
+   "id": "nutri-co",
+   "nombre": "Nutri Co",
+   "pais": "PE",
+   "sector": "agro",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Foodtech que crea galletas y snacks funcionales con ingredientes de plantas y una IA de formulación.",
+   "web": null,
+   "rondas": [
+    {
+     "fecha": "2024-07",
+     "tipo": "Ronda de inversión",
+     "monto_usd": 2000000,
+     "inversionistas": [
+      "Terraflos (Uruguay)"
+     ],
+     "fuente": "https://forbes.pe/negocios/2024-07-25/nutri-co-cerro-una-ronda-de-inversion-por-us2-millones-y-se-alista-para-ingresar-a-argentina-y-colombia/"
+    }
+   ],
+   "bing": [
+    "Nutri Co foodtech Perú"
+   ],
+   "claves": [
+    "\\bnutri co\\b"
+   ],
+   "contexto": [
+    "foodtech",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "agro",
+    "ing-industrial",
+    "biologia"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2024-07-25/nutri-co-cerro-una-ronda-de-inversion-por-us2-millones-y-se-alista-para-ingresar-a-argentina-y-colombia/",
+   "nota": "Forbes no etiqueta la etapa; se clasifica como semilla por tamano. Anio y sitio web no verificados (nutri.co responde pero no pude confirmar que sea la misma empresa)."
+  },
+  {
+   "id": "manzana-verde",
+   "nombre": "Manzana Verde",
+   "pais": "PE",
+   "sector": "agro",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Planes de comida saludable a domicilio y franquicias en Perú, México y Colombia.",
+   "web": null,
+   "rondas": [
+    {
+     "fecha": "2021-08",
+     "tipo": "Semilla",
+     "monto_usd": 1500000,
+     "inversionistas": [
+      "MatterScale Ventures",
+      "Clout Capital",
+      "FJ Labs",
+      "MrPink VC",
+      "Salkantay Ventures",
+      "Roble Ventures"
+     ],
+     "fuente": "https://infomercado.pe/manzana-verde-cierra-ronda-de-inversion-por-1-5-millones-de-dolares/"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2021",
+     "texto": "Pasó por UTEC Ventures y Seedstars",
+     "fuente": "https://infomercado.pe/manzana-verde-cierra-ronda-de-inversion-por-1-5-millones-de-dolares/"
+    }
+   ],
+   "bing": [
+    "Manzana Verde comida saludable"
+   ],
+   "claves": [
+    "\\bmanzana verde\\b"
+   ],
+   "contexto": [
+    "startups?",
+    "foodtech",
+    "franquicias?",
+    "planes? de comida",
+    "emprendimiento",
+    "delivery de comida saludable",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "agro",
+    "negocios",
+    "ing-industrial",
+    "salud"
+   ],
+   "fuente_ficha": "https://infomercado.pe/manzana-verde-cierra-ronda-de-inversion-por-1-5-millones-de-dolares/",
+   "nota": "Fundada por Carlos Andrade y Larissa Arias; en 2021 operaba en ciudades de Mexico. DF (2026) la lista entre las startups peruanas a seguir con franquicias en Peru, Mexico y Colombia. Anio de fundacion (2017 segun CB Insights) no confirmado con fuente abierta. Sitio web no verificado. Sede principal hoy: verificar."
+  },
+  {
+   "id": "yakusmart",
+   "nombre": "YakuSmart",
+   "pais": "PE",
+   "sector": "agro",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Usa IA y sensores para decirle a las agroexportadoras cuánta agua y cuándo regar.",
+   "web": null,
+   "hitos": [
+    {
+     "fecha": "2026-10",
+     "texto": "Respaldada por ProInnóvate y por la incubadora de la Universidad Nacional de Trujillo",
+     "fuente": "https://ecosistemastartup.com/yakusmart-agrotech-peruana-sube-15-el-valor-de-la-fruta/"
+    }
+   ],
+   "bing": [
+    "YakuSmart"
+   ],
+   "claves": [
+    "\\byakusmart\\b"
+   ],
+   "contexto": [
+    "agro",
+    "riego",
+    "ia",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "agro",
+    "ing-ambiental",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://ecosistemastartup.com/yakusmart-agrotech-peruana-sube-15-el-valor-de-la-fruta/",
+   "nota": "Monitorea 120 hectareas y tiene 9 clientes (nota del 2026-10-01). Sin monto de financiamiento publico."
+  },
+  {
+   "id": "joinnus",
+   "nombre": "Joinnus",
+   "pais": "PE",
+   "sector": "comercio",
+   "etapa": "escala",
+   "estado": "adquirida",
+   "anio": 2013,
+   "que_hace": "Plataforma de venta de entradas para conciertos, deportes y eventos.",
+   "web": "https://www.joinnus.com/",
+   "hitos": [
+    {
+     "fecha": "2023-03",
+     "texto": "Adquirida por Credicorp (vía Krealo); precio no divulgado",
+     "fuente": "https://forbes.pe/negocios/2023-03-30/credicorp-adquirio-la-plataforma-peruana-de-venta-de-entradas-joinnus/"
+    }
+   ],
+   "bing": [
+    "Joinnus"
+   ],
+   "claves": [
+    "\\bjoinnus\\b"
+   ],
+   "contexto": [
+    "entradas",
+    "eventos",
+    "ticketing",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "marketing",
+    "negocios",
+    "turismo"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2023-03-30/credicorp-adquirio-la-plataforma-peruana-de-venta-de-entradas-joinnus/",
+   "nota": "Forbes Peru: fundada en 2013, operando desde 2014. Una ronda temprana de US$500 mil de Grupo RPP aparece en Infomercado (resultado de busqueda, no abierto), por eso no se registra."
+  },
+  {
+   "id": "olaclick",
+   "nombre": "OlaClick",
+   "pais": "PE",
+   "sector": "comercio",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2020,
+   "que_hace": "Menú digital, pedidos por WhatsApp y punto de venta para restaurantes.",
+   "web": "https://olaclick.com/es/",
+   "rondas": [
+    {
+     "fecha": "2022-05",
+     "tipo": "Semilla",
+     "monto_usd": 4400000,
+     "inversionistas": [
+      "Gradient Ventures (Google)",
+      "Meta",
+      "Delivery Hero",
+      "Tribe Capital",
+      "Caffeinated Capital",
+      "Graph Ventures"
+     ],
+     "fuente": "https://techcrunch.com/2022/05/26/meta-and-google-gradient-invest-latam-startup-olaclick/"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2021",
+     "texto": "Y Combinator, batch Invierno 2021",
+     "fuente": "https://www.failory.com/startups/peru"
+    }
+   ],
+   "bing": [
+    "OlaClick"
+   ],
+   "claves": [
+    "\\bolaclick\\b"
+   ],
+   "contexto": [
+    "restaurantes",
+    "pedidos",
+    "whatsapp",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "negocios",
+    "marketing",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2022/05/26/meta-and-google-gradient-invest-latam-startup-olaclick/",
+   "nota": "Otros medios dicen US$4,6 M (Delivery Hero Ventures) y CB Insights lista direccion en Sao Paulo; YC y la mayoria de fuentes la ubican en Lima. Mercados principales: Brasil, Mexico y Colombia."
+  },
+  {
+   "id": "equip",
+   "nombre": "Equip",
+   "pais": "PE",
+   "sector": "comercio",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2022,
+   "que_hace": "Marketplace B2B que digitaliza la compra de materiales de construcción para constructoras pequeñas.",
+   "web": null,
+   "rondas": [
+    {
+     "fecha": "2025-08",
+     "tipo": "Semilla",
+     "monto_usd": 1400000,
+     "inversionistas": [
+      "Salkantay Ventures",
+      "Alaya Capital"
+     ],
+     "fuente": "https://latamlist.com/equip-raises-1-4m-seed-round-led-by-salkantay-ventures-and-alaya-capital/"
+    }
+   ],
+   "bing": [
+    "Equip construcción startup Perú",
+    "Equip marketplace materiales construcción"
+   ],
+   "claves": [
+    "\\bequip\\b.*(construccion|peru|marketplace|materiales)"
+   ],
+   "contexto": [
+    "marketplace",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-civil",
+    "negocios",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://latamlist.com/equip-raises-1-4m-seed-round-led-by-salkantay-ventures-and-alaya-capital/",
+   "nota": "LatamList dice fundada en 2022; Failory dice 2021 y US$1,8 M acumulado. Planea entrar a Mexico. Sitio web no confirmado."
+  },
+  {
+   "id": "riqra",
+   "nombre": "Riqra",
+   "pais": "PE",
+   "sector": "comercio",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2017,
+   "que_hace": "Plataforma de comercio electrónico B2B para que fabricantes y distribuidores vendan a negocios.",
+   "web": "https://www.riqra.com/",
+   "bing": [
+    "Riqra"
+   ],
+   "claves": [
+    "\\briqra\\b"
+   ],
+   "contexto": [
+    "b2b",
+    "comercio",
+    "peru",
+    "plataforma"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "negocios",
+    "ing-sistemas",
+    "marketing"
+   ],
+   "fuente_ficha": "https://gestion.pe/economia/empresas/riqra-espera-que-mas-de-la-mitad-de-su-cartera-de-clientes-provenga-de-mexico-y-chile-noticia/",
+   "nota": "Gestion (2022-01-28): surgio en 2017 como marketplace para bodegas y hoy opera en Mexico y Chile. Aparece entre las startups financiadas por ProInnovate (Ecosistema Startup, 2026-07-28) sin monto. Datos de rondas en agregadores son contradictorios y no se registran."
+  },
+  {
+   "id": "price-lab",
+   "nombre": "Price Lab",
+   "pais": "PE",
+   "sector": "software",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Etiquetas electrónicas y software de precios con IA para tiendas minoristas.",
+   "web": null,
+   "rondas": [
+    {
+     "fecha": "2023",
+     "tipo": "Pre-semilla",
+     "monto_usd": 360000,
+     "inversionistas": [
+      "iThink VC",
+      "Venture Do",
+      "ángeles"
+     ],
+     "fuente": "https://gestion.pe/economia/empresas/startup-peruana-price-lab-levanta-capital-para-expandirse-en-latam-empresas-startups-comercio-minorista-mexico-noticia/"
+    }
+   ],
+   "bing": [
+    "Price Lab startup Perú etiquetas electrónicas"
+   ],
+   "claves": [
+    "\\bprice lab\\b"
+   ],
+   "contexto": [
+    "etiquetas",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-sistemas",
+    "ing-electronica",
+    "negocios"
+   ],
+   "fuente_ficha": "https://gestion.pe/economia/empresas/startup-peruana-price-lab-levanta-capital-para-expandirse-en-latam-empresas-startups-comercio-minorista-mexico-noticia/",
+   "nota": "Gestion (2024-01-31): la ronda se cerro 'el anio pasado' (2023). Primer destino de expansion: Mexico."
+  },
+  {
+   "id": "eolic-wall",
+   "nombre": "Eolic Wall",
+   "pais": "PE",
+   "sector": "clima",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2021,
+   "que_hace": "Celda eólica que convierte el viento en electricidad en techos y espacios pequeños, incluso con poco viento.",
+   "web": "https://www.eolicwall.com/",
+   "hitos": [
+    {
+     "fecha": "2023",
+     "texto": "Ingresó a las aceleradoras Techstars y Third Derivative (EE. UU.)",
+     "fuente": "https://mineriaenergia.com/eolic-wall-la-startup-peruana-que-adapto-la-energia-eolica-para-hogares-en-peru/"
+    },
+    {
+     "fecha": "2026-01",
+     "texto": "Buscaba cerrar una ronda deep tech de US$1 M en el 1T 2026, con la mitad ya comprometida",
+     "fuente": "https://mineriaenergia.com/eolic-wall-la-startup-peruana-que-adapto-la-energia-eolica-para-hogares-en-peru/"
+    }
+   ],
+   "bing": [
+    "Eolic Wall"
+   ],
+   "claves": [
+    "\\beolic wall\\b"
+   ],
+   "contexto": [
+    "eolica",
+    "energia",
+    "viento",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-electronica",
+    "ing-ambiental",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://mineriaenergia.com/eolic-wall-la-startup-peruana-que-adapto-la-energia-eolica-para-hogares-en-peru/",
+   "nota": "Idea de 2019, constituida en 2021. Unos US$500 mil acumulados en 5 anios entre fondos concursables (Innovate Peru, ProCiencia), capital propio y angeles. La ronda de US$1 M era un plan, no un cierre confirmado."
+  },
+  {
+   "id": "capo-energy",
+   "nombre": "CAPO Energy",
+   "pais": "PE",
+   "sector": "clima",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Soluciones de energía para minería e industria: almacenamiento con baterías, solar y reingeniería eléctrica.",
+   "web": null,
+   "hitos": [
+    {
+     "fecha": "2025-01",
+     "texto": "Ganó la categoría de ventas de Energízate Perú y entró al programa 'Conector de Ynnovadores'",
+     "fuente": "https://energiminas.com/2025/01/28/capo-energy-la-startup-peruana-que-se-expande-en-latinoamerica-impulsada-por-energizate-peru"
+    }
+   ],
+   "bing": [
+    "CAPO Energy Perú"
+   ],
+   "claves": [
+    "\\bcapo energy\\b"
+   ],
+   "contexto": [
+    "mineria",
+    "baterias",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-electronica",
+    "ing-ambiental",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://energiminas.com/2025/01/28/capo-energy-la-startup-peruana-que-se-expande-en-latinoamerica-impulsada-por-energizate-peru",
+   "nota": "Recibio fondos no reembolsables sin monto publico. Anio y web no verificados."
+  },
+  {
+   "id": "cirkula",
+   "nombre": "Cirkula",
+   "pais": "PE",
+   "sector": "clima",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2019,
+   "que_hace": "App que permite a restaurantes y tiendas vender su comida sobrante con descuento y evitar desperdicio.",
+   "web": null,
+   "hitos": [
+    {
+     "fecha": "2025-09",
+     "texto": "Más de 500 mil usuarios en Perú; abrió operaciones en Ecuador",
+     "fuente": "https://www.gob.pe/institucion/proinnovate/noticias/1255994-cirkula-startup-peruana-que-reduce-el-desperdicio-de-alimentos-y-expande-operaciones-a-ecuador"
+    },
+    {
+     "fecha": "2024-12",
+     "texto": "Recibió apoyo de CATAL1.5°T (iniciativa de US$40 M del Fondo Verde del Clima, implementada por GIZ)",
+     "fuente": "https://www.greenclimate.fund/story/cirkula-innovative-app-tackling-food-waste-peru"
+    }
+   ],
+   "bing": [
+    "Cirkula app desperdicio alimentos"
+   ],
+   "claves": [
+    "\\bcirkula\\b"
+   ],
+   "contexto": [
+    "comida",
+    "desperdicio",
+    "app",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-ambiental",
+    "negocios",
+    "ing-industrial",
+    "marketing"
+   ],
+   "fuente_ficha": "https://www.gob.pe/institucion/proinnovate/noticias/1255994-cirkula-startup-peruana-que-reduce-el-desperdicio-de-alimentos-y-expande-operaciones-a-ecuador",
+   "nota": "Financiamiento no reembolsable de ProInnovate sin monto. Sitio web no verificado."
+  },
+  {
+   "id": "juztina",
+   "nombre": "Juztina",
+   "pais": "PE",
+   "sector": "software",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2023,
+   "que_hace": "Asistente legal con IA para abogados, con búsqueda en millones de documentos oficiales.",
+   "web": "https://juztina.com/",
+   "rondas": [
+    {
+     "fecha": "2026-01",
+     "tipo": "Pre-semilla",
+     "monto_usd": 400000,
+     "inversionistas": [
+      "Grupo HNG (family office de Consorcio Minero Horizonte)"
+     ],
+     "fuente": "https://forbes.pe/negocios/2026-01-22/juztina-conoce-la-legaltech-peruana-que-planea-triplicar-sus-ingresos-y-consolidar-su-estrategia-regional-este-ano/"
+    }
+   ],
+   "bing": [
+    "Juztina"
+   ],
+   "claves": [
+    "\\bjuztina\\b"
+   ],
+   "contexto": [
+    "legaltech",
+    "abogados",
+    "ia",
+    "peru"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "derecho",
+    "ing-sistemas",
+    "negocios"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2026-01-22/juztina-conoce-la-legaltech-peruana-que-planea-triplicar-sus-ingresos-y-consolidar-su-estrategia-regional-este-ano/",
+   "nota": "Forbes la publica el 2026-01-22; Descubre.vc (resultado de busqueda) fecha el cierre en feb-2026. Busca otros ~US$2 M en el 2.º semestre de 2026 (objetivo, no cierre). Opera en Peru, Colombia, Mexico, Argentina y Chile."
+  },
+  {
+   "id": "yavendio",
+   "nombre": "Yavendió",
+   "pais": "PE",
+   "sector": "software",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Agentes de IA en WhatsApp que atienden clientes y cierran ventas para tiendas en línea.",
+   "web": "https://yavendio.com/pe/",
+   "rondas": [
+    {
+     "fecha": "2025-02",
+     "tipo": "Pre-semilla",
+     "monto_usd": 850000,
+     "inversionistas": [
+      "Magma Partners",
+      "iThink VC",
+      "Semilla Ventures"
+     ],
+     "fuente": "https://forbes.pe/negocios/2025-02-27/yavendio-levanto-ronda-presemilla-de-us850-000-y-espera-multiplicar-por-ocho-sus-ingresos-en-2025/"
+    }
+   ],
+   "bing": [
+    "Yavendió startup",
+    "Yavendio IA ventas WhatsApp"
+   ],
+   "claves": [
+    "\\byavendi[oó]?\\b"
+   ],
+   "contexto": [
+    "ia",
+    "whatsapp",
+    "ventas",
+    "ecommerce"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-sistemas",
+    "marketing",
+    "negocios"
+   ],
+   "fuente_ficha": "https://forbes.pe/negocios/2025-02-27/yavendio-levanto-ronda-presemilla-de-us850-000-y-espera-multiplicar-por-ocho-sus-ingresos-en-2025/",
+   "nota": "Forbes: 2024 fue su primer anio de operacion y planea mudarse a Mexico; DF la llama 'mexicana'. DF (2026) menciona US$1,4 M, que no aparece en otras fuentes. Verificar sede antes de publicar."
+  },
+  {
+   "id": "artificio",
+   "nombre": "Artificio",
+   "pais": "PE",
+   "sector": "software",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2022,
+   "que_hace": "Modelos y datos para que los vehículos autónomos vean mejor en calles complejas como las de Lima.",
+   "web": null,
+   "bing": [
+    "Artificio conducción autónoma Perú"
+   ],
+   "claves": [
+    "\\bartificio\\b.*(autonom|conduccion|peru|lima)"
+   ],
+   "contexto": [
+    "conduccion autonoma",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-sistemas",
+    "ing-electronica",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://www.failory.com/startups/peru",
+   "nota": "Failory: ~US$200 mil pre-semilla sin fecha ni inversionistas (por eso no se registra ronda); Descubre.vc coincide pero no pude abrirlo. Fundada en 2022 por Arturo Deza y otros."
+  },
+  {
+   "id": "plata",
+   "nombre": "Plata",
+   "pais": "MX",
+   "sector": "fintech",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2023,
+   "que_hace": "Banco digital mexicano de crédito y pagos; tarjeta de crédito para quienes no tenían una.",
+   "web": "https://www.plata.mx",
+   "rondas": [
+    {
+     "fecha": "2026-04",
+     "tipo": "Serie C",
+     "monto_usd": 405000000,
+     "inversionistas": [
+      "Bicycle Capital (líder)",
+      "Kora",
+      "Qatar Investment Authority",
+      "BTG Pactual"
+     ],
+     "fuente": "https://latamlist.com/plata-raises-405m-series-c-at-5b-valuation/"
+    },
+    {
+     "fecha": "2025-03",
+     "tipo": "Serie A",
+     "monto_usd": 160000000,
+     "inversionistas": [
+      "Kora (líder)",
+      "Moore Strategic Ventures"
+     ],
+     "fuente": "https://latamlist.com/plata-becomes-mexicos-newest-unicorn-with-160m-series-a"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-03",
+     "texto": "Empieza a operar como banco (Banco Plata) en México",
+     "fuente": "https://latamlist.com/plata-raises-405m-series-c-at-5b-valuation/"
+    }
+   ],
+   "bing": [
+    "Plata banco digital México"
+   ],
+   "claves": [
+    "\\bplata\\b.*(banco|fintech|ronda|tarjeta)",
+    "banco plata"
+   ],
+   "contexto": [
+    "banco plata",
+    "fintech",
+    "tarjeta de credito",
+    "unicornio",
+    "valuacion",
+    "serie [a-d]",
+    "startups?",
+    "emprendimiento",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://latamlist.com/plata-raises-405m-series-c-at-5b-valuation/"
+  },
+  {
+   "id": "nubank",
+   "nombre": "Nubank",
+   "pais": "BR",
+   "sector": "fintech",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2013,
+   "que_hace": "Banco digital más grande de Latinoamérica: cuenta, tarjeta y crédito desde el celular.",
+   "web": "https://nu.com",
+   "hitos": [
+    {
+     "fecha": "2026-08",
+     "texto": "Reporta 139 millones de clientes y utilidad neta de US$1.100 millones en un trimestre (T2 2026); cotiza en NYSE (NU)",
+     "fuente": "https://nu.com/en/newsroom/company/nu-holdings-ltd-reports-second-quarter-2026-financial-results"
+    }
+   ],
+   "bing": [
+    "Nubank"
+   ],
+   "claves": [
+    "nubank",
+    "\\bnu holdings\\b"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas",
+    "marketing"
+   ],
+   "fuente_ficha": "https://nu.com/en/newsroom/company/nu-holdings-ltd-reports-second-quarter-2026-financial-results"
+  },
+  {
+   "id": "mendel",
+   "nombre": "Mendel",
+   "pais": "MX",
+   "sector": "fintech",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Plataforma con IA para gestionar gastos y viajes de grandes empresas latinoamericanas.",
+   "web": "https://www.mendel.com",
+   "rondas": [
+    {
+     "fecha": "2025-04",
+     "tipo": "Serie B",
+     "monto_usd": 35000000,
+     "inversionistas": [
+      "Base10 Partners (líder)",
+      "PayPal Ventures",
+      "Infinity Ventures",
+      "Industry Ventures",
+      "Hi.vc",
+      "Endeavor Catalyst"
+     ],
+     "fuente": "https://www.intelligentcio.com/latam/2025/04/17/mendel-raises-35m-series-b-to-expand-ai-powered-enterprise-spend-and-travel-management-in-latam/"
+    }
+   ],
+   "bing": [
+    "Mendel gastos corporativos Latinoamérica"
+   ],
+   "claves": [
+    "\\bmendel\\b.*(gastos|fintech|serie b|latam|latinoamerica)"
+   ],
+   "contexto": [
+    "serie b",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "negocios",
+    "ing-sistemas",
+    "economia"
+   ],
+   "fuente_ficha": "https://www.intelligentcio.com/latam/2025/04/17/mendel-raises-35m-series-b-to-expand-ai-powered-enterprise-spend-and-travel-management-in-latam/"
+  },
+  {
+   "id": "telepatia",
+   "nombre": "Telepatía",
+   "pais": "CO",
+   "sector": "salud",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": 2025,
+   "que_hace": "Copiloto de IA que transcribe consultas y apoya decisiones clínicas en hospitales de Latinoamérica.",
+   "web": "https://www.telepatia.ai",
+   "rondas": [
+    {
+     "fecha": "2026-06",
+     "tipo": "Serie A",
+     "monto_usd": 33000000,
+     "inversionistas": [
+      "Andreessen Horowitz (líder)",
+      "Shyam Sankar",
+      "Simón Borrero",
+      "David Vélez"
+     ],
+     "fuente": "https://latamlist.com/telepatia-raises-33m-series-a-led-by-andreessen-horowitz/"
+    }
+   ],
+   "bing": [
+    "Telepatia AI salud"
+   ],
+   "claves": [
+    "telepatia"
+   ],
+   "contexto": [
+    "a16z",
+    "serie a",
+    "clinico",
+    "medicos?",
+    "copiloto",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "salud",
+    "ing-sistemas",
+    "biologia"
+   ],
+   "fuente_ficha": "https://latamlist.com/telepatia-raises-33m-series-a-led-by-andreessen-horowitz/"
+  },
+  {
+   "id": "leona-health",
+   "nombre": "Leona Health",
+   "pais": "MX",
+   "sector": "salud",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2023,
+   "que_hace": "Copiloto de IA que ordena los WhatsApp de los médicos y sugiere respuestas.",
+   "web": "https://www.leona.health",
+   "rondas": [
+    {
+     "fecha": "2025-12",
+     "tipo": "Semilla",
+     "monto_usd": 14000000,
+     "inversionistas": [
+      "Andreessen Horowitz (líder)",
+      "General Catalyst",
+      "Accel"
+     ],
+     "fuente": "https://techcrunch.com/2025/12/16/uber-eats-alum-lands-14m-seed-from-a16z-to-fix-whatsapp-chaos-for-latams-doctors"
+    }
+   ],
+   "bing": [
+    "Leona Health WhatsApp médicos"
+   ],
+   "claves": [
+    "leona health"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "salud",
+    "ing-sistemas",
+    "negocios"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2025/12/16/uber-eats-alum-lands-14m-seed-from-a16z-to-fix-whatsapp-chaos-for-latams-doctors"
+  },
+  {
+   "id": "eden-health",
+   "nombre": "Eden",
+   "pais": "MX",
+   "sector": "salud",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Software en la nube para radiología (RIS/PACS) con IA; atiende más de 2.200 instituciones médicas.",
+   "web": "https://www.eden.health",
+   "rondas": [
+    {
+     "fecha": "2025-10",
+     "tipo": "Serie A",
+     "monto_usd": 22000000,
+     "inversionistas": [
+      "Sierra Ventures (líder)",
+      "Liquid 2 Ventures",
+      "Daniel Servitje"
+     ],
+     "fuente": "https://latamlist.com/eden-raises-22m-series-a/"
+    }
+   ],
+   "bing": [
+    "Eden radiología México healthtech"
+   ],
+   "claves": [
+    "\\beden\\b.*(radiolog|healthtech|pacs|serie a)"
+   ],
+   "contexto": [
+    "radiologia",
+    "healthtech",
+    "pacs",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "salud",
+    "ing-sistemas",
+    "ing-electronica"
+   ],
+   "fuente_ficha": "https://latamlist.com/eden-raises-22m-series-a/"
+  },
+  {
+   "id": "beconfident",
+   "nombre": "BeConfident",
+   "pais": "BR",
+   "sector": "educacion",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Tutores de IA para aprender idiomas conversando por WhatsApp y app; 160 mil alumnos de pago.",
+   "web": "https://www.beconfident.ai",
+   "rondas": [
+    {
+     "fecha": "2026-02",
+     "tipo": "Serie A",
+     "monto_usd": 15800000,
+     "inversionistas": [
+      "Prosus Ventures (líder)"
+     ],
+     "fuente": "https://latamlist.com/beconfident-raises-15-8m-series-a/"
+    }
+   ],
+   "bing": [
+    "BeConfident IA idiomas"
+   ],
+   "claves": [
+    "beconfident"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "educacion",
+    "ing-sistemas",
+    "marketing"
+   ],
+   "fuente_ficha": "https://latamlist.com/beconfident-raises-15-8m-series-a/"
+  },
+  {
+   "id": "mattilda",
+   "nombre": "Mattilda",
+   "pais": "MX",
+   "sector": "educacion",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": 2022,
+   "que_hace": "Software de cobranza y financiamiento para colegios privados de México, Colombia y Ecuador.",
+   "web": "https://www.mattilda.io",
+   "rondas": [
+    {
+     "fecha": "2025-09",
+     "tipo": "Deuda (línea de crédito)",
+     "monto_usd": 50000000,
+     "inversionistas": [
+      "Lendable"
+     ],
+     "fuente": "https://latamlist.com/mattilda-secures-50m-credit-line-from-lendable/"
+    }
+   ],
+   "bing": [
+    "Mattilda colegios financiamiento"
+   ],
+   "claves": [
+    "mattilda"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "educacion",
+    "economia",
+    "negocios"
+   ],
+   "fuente_ficha": "https://latamlist.com/mattilda-secures-50m-credit-line-from-lendable/"
+  },
+  {
+   "id": "ginia",
+   "nombre": "Ginia",
+   "pais": "MX",
+   "sector": "educacion",
+   "etapa": "presemilla",
+   "estado": "activa",
+   "anio": 2025,
+   "que_hace": "Conecta estudiantes con empleadores antes de graduarse; IA para CV y entrevistas.",
+   "web": "https://www.ginia.ai",
+   "rondas": [
+    {
+     "fecha": "2025-10",
+     "tipo": "Pre-semilla",
+     "monto_usd": 1700000,
+     "inversionistas": [
+      "Wollef (líder)",
+      "NFX",
+      "Latitud"
+     ],
+     "fuente": "https://latamlist.com/ginia-raises-1-7m-pre-seed-round-led-by-wollef/"
+    }
+   ],
+   "bing": [
+    "Ginia edtech México"
+   ],
+   "claves": [
+    "\\bginia\\b"
+   ],
+   "contexto": [
+    "edtech",
+    "startup",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "educacion",
+    "psicologia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://latamlist.com/ginia-raises-1-7m-pre-seed-round-led-by-wollef/"
+  },
+  {
+   "id": "vammo",
+   "nombre": "Vammo",
+   "pais": "BR",
+   "sector": "logistica",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2022,
+   "que_hace": "Motos eléctricas por suscripción con cambio de batería en estaciones, para repartidores y usuarios.",
+   "web": "https://www.vammo.com",
+   "rondas": [
+    {
+     "fecha": "2025-10",
+     "tipo": "Serie B",
+     "monto_usd": 45000000,
+     "inversionistas": [
+      "The Ecosystem Integrity Fund (líder)",
+      "Qualcomm Ventures",
+      "2150",
+      "Monashees",
+      "Construct Capital",
+      "Endeavor Catalyst"
+     ],
+     "fuente": "https://latamlist.com/vammo-raises-45m-series-b-round"
+    }
+   ],
+   "bing": [
+    "Vammo motos eléctricas"
+   ],
+   "claves": [
+    "vammo"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-industrial",
+    "ing-electronica",
+    "ing-ambiental",
+    "negocios"
+   ],
+   "fuente_ficha": "https://latamlist.com/vammo-raises-45m-series-b-round"
+  },
+  {
+   "id": "solvento",
+   "nombre": "Solvento",
+   "pais": "MX",
+   "sector": "logistica",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Liquidez y pagos para transportistas y empresas logísticas de México.",
+   "web": "https://www.solvento.mx",
+   "rondas": [
+    {
+     "fecha": "2026-02",
+     "tipo": "Financiamiento (BBVA Spark)",
+     "monto_usd": 25000000,
+     "inversionistas": [
+      "BBVA Spark"
+     ],
+     "fuente": "https://latamlist.com/solvento-raises-25m-from-bbva-spark/"
+    }
+   ],
+   "bing": [
+    "Solvento transportistas México"
+   ],
+   "claves": [
+    "solvento"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-industrial",
+    "economia",
+    "negocios"
+   ],
+   "fuente_ficha": "https://latamlist.com/solvento-raises-25m-from-bbva-spark/"
+  },
+  {
+   "id": "grao-direto",
+   "nombre": "Grão Direto",
+   "pais": "BR",
+   "sector": "agro",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Mercado digital de granos (soya, maíz) con inteligencia de precios, crédito y anticipo de cobros.",
+   "web": "https://www.graodireto.com.br",
+   "rondas": [
+    {
+     "fecha": "2025-03",
+     "tipo": "Ronda de crecimiento (tras Serie A de 2022)",
+     "monto_usd": 15400000,
+     "inversionistas": [
+      "Kaszek",
+      "Bradesco",
+      "SLC Agrícola",
+      "Scale-up Ventures by Endeavor",
+      "CME Ventures"
+     ],
+     "fuente": "https://latamlist.com/grao-direto-raises-15-4m-investment"
+    }
+   ],
+   "bing": [
+    "Grão Direto agtech"
+   ],
+   "claves": [
+    "grao direto"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "agro",
+    "negocios",
+    "economia",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://latamlist.com/grao-direto-raises-15-4m-investment"
+  },
+  {
+   "id": "calice",
+   "nombre": "Calice",
+   "pais": "AR",
+   "sector": "agro",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Agtech argentina que recibió ronda semilla de inversionistas agrícolas globales.",
+   "web": "https://calice.ag",
+   "rondas": [
+    {
+     "fecha": "2025-05",
+     "tipo": "Semilla",
+     "monto_usd": 2500000,
+     "inversionistas": [
+      "Astanor",
+      "Draper Cygnus",
+      "Xperiment Ventures",
+      "AIR Capital",
+      "Innventure",
+      "GrainCorp Ventures"
+     ],
+     "fuente": "https://nextbillion.net/news/argentinian-agtech-calice-raises-2-5-million-seed-round"
+    }
+   ],
+   "bing": [
+    "Calice agtech Argentina"
+   ],
+   "claves": [
+    "\\bcalice\\b.*(agtech|argentin|semilla|seed)"
+   ],
+   "contexto": [
+    "agtech",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "agro",
+    "biologia",
+    "ing-ambiental"
+   ],
+   "fuente_ficha": "https://nextbillion.net/news/argentinian-agtech-calice-raises-2-5-million-seed-round"
+  },
+  {
+   "id": "kavak",
+   "nombre": "Kavak",
+   "pais": "MX",
+   "sector": "comercio",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2016,
+   "que_hace": "Plataforma de compra y venta de autos usados con financiamiento propio.",
+   "web": "https://www.kavak.com",
+   "rondas": [
+    {
+     "fecha": "2026-02",
+     "tipo": "Serie F",
+     "monto_usd": 300000000,
+     "inversionistas": [
+      "Andreessen Horowitz (líder)",
+      "WCM Investment Management",
+      "Lingotto Innovation",
+      "Foxhaven",
+      "Galdana Ventures",
+      "Stelac",
+      "Allen & Company"
+     ],
+     "fuente": "https://www.gunder.com/en/news-insights/client-news/kavak-announces-300-million-usd-series-f"
+    },
+    {
+     "fecha": "2025-03",
+     "tipo": "Ronda interna (valuación a US$2.200 M)",
+     "monto_usd": 127000000,
+     "inversionistas": [
+      "SoftBank",
+      "General Atlantic"
+     ],
+     "fuente": "https://mexicobusiness.news/automotive/news/kavak-raises-us127-million-valuation-drops-75"
+    }
+   ],
+   "bing": [
+    "Kavak"
+   ],
+   "claves": [
+    "kavak"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "negocios",
+    "marketing",
+    "economia",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://www.gunder.com/en/news-insights/client-news/kavak-announces-300-million-usd-series-f"
+  },
+  {
+   "id": "rappi",
+   "nombre": "Rappi",
+   "pais": "CO",
+   "sector": "comercio",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Superapp latinoamericana de entregas a domicilio, compras y pagos.",
+   "web": "https://www.rappi.com",
+   "hitos": [
+    {
+     "fecha": "2025-05",
+     "texto": "Su CEO dice que es rentable hace cuatro trimestres y evalúa salir a bolsa en EE. UU. cuando mejore el mercado",
+     "fuente": "https://www.bloomberglinea.com/tecnologia/exclusiva-ceo-de-rappi-evaluara-el-panorama-en-2026-para-salir-a-bolsa/"
+    }
+   ],
+   "bing": [
+    "Rappi"
+   ],
+   "claves": [
+    "\\brappi\\b"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "negocios",
+    "marketing",
+    "ing-industrial",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://www.bloomberglinea.com/tecnologia/exclusiva-ceo-de-rappi-evaluara-el-panorama-en-2026-para-salir-a-bolsa/"
+  },
+  {
+   "id": "onfly",
+   "nombre": "Onfly",
+   "pais": "BR",
+   "sector": "comercio",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2018,
+   "que_hace": "Plataforma de viajes corporativos: reservas de vuelos y hoteles más tarjeta para gastos.",
+   "web": "https://www.onfly.com.br",
+   "rondas": [
+    {
+     "fecha": "2025-04",
+     "tipo": "Serie B",
+     "monto_usd": 40000000,
+     "inversionistas": [
+      "Tidemark (líder)",
+      "Endeavor Catalyst",
+      "Left Lane Capital"
+     ],
+     "fuente": "https://latamlist.com/onfly-raises-40m-series-b-to-expand-corporate-travel-platform/"
+    }
+   ],
+   "bing": [
+    "Onfly viajes corporativos"
+   ],
+   "claves": [
+    "\\bonfly\\b"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "turismo",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://latamlist.com/onfly-raises-40m-series-b-to-expand-corporate-travel-platform/"
+  },
+  {
+   "id": "solfium",
+   "nombre": "Solfium",
+   "pais": "MX",
+   "sector": "clima",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": 2021,
+   "que_hace": "Energía solar, almacenamiento y electromovilidad para empresas, con financiamiento y mantenimiento.",
+   "web": "https://www.solfium.com",
+   "rondas": [
+    {
+     "fecha": "2025-11",
+     "tipo": "Serie A",
+     "monto_usd": 10000000,
+     "inversionistas": [
+      "Accion (líder)",
+      "ALIVE Ventures (líder)",
+      "Kamay Ventures"
+     ],
+     "fuente": "https://www.forbesargentina.com/innovacion/solfium-levanto-us-10-millones-acelerar-transicion-solar-mexico-planifica-su-expansion-latinoamerica-n81089"
+    }
+   ],
+   "bing": [
+    "Solfium energía solar México"
+   ],
+   "claves": [
+    "solfium"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-ambiental",
+    "ing-electronica",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://www.forbesargentina.com/innovacion/solfium-levanto-us-10-millones-acelerar-transicion-solar-mexico-planifica-su-expansion-latinoamerica-n81089"
+  },
+  {
+   "id": "kilimo",
+   "nombre": "Kilimo",
+   "pais": "AR",
+   "sector": "clima",
+   "etapa": "serie_a",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Gestión del agua con IA para agricultores y proyectos de ahorro hídrico financiados por empresas.",
+   "web": "https://www.kilimo.com",
+   "rondas": [
+    {
+     "fecha": "2024-06",
+     "tipo": "Serie A",
+     "monto_usd": 7500000,
+     "inversionistas": [
+      "Emerald Technology Ventures (líder)"
+     ],
+     "fuente": "https://www.lavca.org/emerald-technology-ventures-leads-usd7-5m-series-a-for-argentinas-kilimo/"
+    }
+   ],
+   "bing": [
+    "Kilimo agua agricultura IA"
+   ],
+   "claves": [
+    "\\bkilimo\\b"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-ambiental",
+    "agro",
+    "ing-civil"
+   ],
+   "fuente_ficha": "https://www.lavca.org/emerald-technology-ventures-leads-usd7-5m-series-a-for-argentinas-kilimo/"
+  },
+  {
+   "id": "primero",
+   "nombre": "Primero",
+   "pais": "MX",
+   "sector": "software",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Plataforma Primia: agentes de IA que automatizan procesos en grandes empresas de Latinoamérica.",
+   "web": "https://www.primero.ai",
+   "rondas": [
+    {
+     "fecha": "2026-08",
+     "tipo": "Semilla",
+     "monto_usd": 12000000,
+     "inversionistas": [
+      "Kaszek (líder)",
+      "General Catalyst (líder)",
+      "Definition",
+      "8VC",
+      "Conviction"
+     ],
+     "fuente": "https://mexicobusiness.news/cloudanddata/news/primero-raises-us12-million-scale-enterprise-ai-latam"
+    }
+   ],
+   "bing": [
+    "Primero Primia IA empresas"
+   ],
+   "claves": [
+    "\\bprimero\\b.*(primia|\\bia\\b|inteligencia artificial|semilla)",
+    "primia"
+   ],
+   "contexto": [
+    "primia",
+    "inteligencia artificial",
+    "kaszek",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-sistemas",
+    "ing-industrial",
+    "negocios"
+   ],
+   "fuente_ficha": "https://mexicobusiness.news/cloudanddata/news/primero-raises-us12-million-scale-enterprise-ai-latam"
+  },
+  {
+   "id": "vambe",
+   "nombre": "Vambe",
+   "pais": "CL",
+   "sector": "software",
+   "etapa": "semilla",
+   "estado": "activa",
+   "anio": 2023,
+   "que_hace": "Agentes de IA conversacional que atienden y venden por WhatsApp a pymes.",
+   "web": "https://www.vambe.ai",
+   "rondas": [
+    {
+     "fecha": "2024-12",
+     "tipo": "Semilla",
+     "monto_usd": 3850000,
+     "inversionistas": [
+      "Monashees (líder)",
+      "Nazca",
+      "M13"
+     ],
+     "fuente": "https://techcrunch.com/2024/12/04/latam-startup-vambe-sees-arr-skyrocket-after-pivot-to-conversational-ai"
+    }
+   ],
+   "bing": [
+    "Vambe IA conversacional WhatsApp"
+   ],
+   "claves": [
+    "\\bvambe\\b"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-sistemas",
+    "marketing",
+    "negocios"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2024/12/04/latam-startup-vambe-sees-arr-skyrocket-after-pivot-to-conversational-ai"
+  },
+  {
+   "id": "stripe",
+   "nombre": "Stripe",
+   "pais": "US",
+   "sector": "fintech",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Infraestructura de pagos en línea; procesó US$1,9 billones en 2025.",
+   "web": "https://stripe.com",
+   "rondas": [
+    {
+     "fecha": "2026-02",
+     "tipo": "Oferta de compra a empleados (secundaria)",
+     "monto_usd": null,
+     "inversionistas": [
+      "Thrive Capital",
+      "Coatue",
+      "Andreessen Horowitz"
+     ],
+     "fuente": "https://techcrunch.com/2026/02/24/stripes-valuation-soars-74-to-159-billion/"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2026-02",
+     "texto": "Valuación de US$159.000 M; volumen de US$1,9 billones en 2025 (+34 %)",
+     "fuente": "https://stripe.com/en-mx/newsroom/news/stripe-2025-update"
+    }
+   ],
+   "bing": [
+    "Stripe pagos"
+   ],
+   "claves": [
+    "\\bstripe\\b.*(pagos|payments|valuacion|valuation|fintech|stablecoin)"
+   ],
+   "contexto": [
+    "fintech",
+    "pagos digitales",
+    "payments?",
+    "valuacion",
+    "valuation",
+    "stablecoins?",
+    "startups?",
+    "emprendimiento",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://stripe.com/en-mx/newsroom/news/stripe-2025-update"
+  },
+  {
+   "id": "revolut",
+   "nombre": "Revolut",
+   "pais": "GB",
+   "sector": "fintech",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Superapp financiera con banca digital, pagos y cripto en decenas de países.",
+   "web": "https://www.revolut.com",
+   "rondas": [
+    {
+     "fecha": "2025-11",
+     "tipo": "Venta secundaria de acciones",
+     "monto_usd": null,
+     "inversionistas": [
+      "Coatue",
+      "Greenoaks",
+      "Dragoneer",
+      "Fidelity",
+      "NVentures",
+      "a16z"
+     ],
+     "fuente": "https://tech.eu/2025/11/24/revolut-valued-at-75bn-with-nvidia-and-a16z-joining-investor-roster/"
+    }
+   ],
+   "hitos": [
+    {
+     "fecha": "2025-11",
+     "texto": "Valuación de US$75.000 M tras venta secundaria",
+     "fuente": "https://tech.eu/2025/11/24/revolut-valued-at-75bn-with-nvidia-and-a16z-joining-investor-roster/"
+    }
+   ],
+   "bing": [
+    "Revolut banco digital"
+   ],
+   "claves": [
+    "revolut"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "economia",
+    "negocios",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://tech.eu/2025/11/24/revolut-valued-at-75bn-with-nvidia-and-a16z-joining-investor-roster/"
+  },
+  {
+   "id": "abridge",
+   "nombre": "Abridge",
+   "pais": "US",
+   "sector": "salud",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "IA que transcribe consultas médicas y genera notas clínicas automáticamente.",
+   "web": "https://www.abridge.com",
+   "rondas": [
+    {
+     "fecha": "2025-06",
+     "tipo": "Serie E",
+     "monto_usd": 300000000,
+     "inversionistas": [
+      "Andreessen Horowitz (líder)",
+      "Khosla Ventures"
+     ],
+     "fuente": "https://abridge.com/blog/series-e"
+    }
+   ],
+   "bing": [
+    "Abridge IA clínica"
+   ],
+   "claves": [
+    "\\babridge\\b.*(ia|ai|clinic|medic|salud|health)"
+   ],
+   "contexto": [
+    "clinico",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "salud",
+    "ing-sistemas",
+    "biologia"
+   ],
+   "fuente_ficha": "https://abridge.com/blog/series-e"
+  },
+  {
+   "id": "hippocratic-ai",
+   "nombre": "Hippocratic AI",
+   "pais": "US",
+   "sector": "salud",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Agentes de IA generativa para tareas de salud con foco en seguridad clínica.",
+   "web": "https://www.hippocraticai.com",
+   "rondas": [
+    {
+     "fecha": "2025-11",
+     "tipo": "Serie C",
+     "monto_usd": 126000000,
+     "inversionistas": [
+      "Avenir Growth (líder)",
+      "CapitalG",
+      "General Catalyst",
+      "a16z",
+      "Kleiner Perkins"
+     ],
+     "fuente": "https://hitconsultant.net/2025/11/03/hippocratic-ai-raises-126m-to-accelerate-generative-ai-healthcare-agents"
+    }
+   ],
+   "bing": [
+    "Hippocratic AI"
+   ],
+   "claves": [
+    "hippocratic ai"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "salud",
+    "ing-sistemas",
+    "psicologia"
+   ],
+   "fuente_ficha": "https://hitconsultant.net/2025/11/03/hippocratic-ai-raises-126m-to-accelerate-generative-ai-healthcare-agents"
+  },
+  {
+   "id": "duolingo",
+   "nombre": "Duolingo",
+   "pais": "US",
+   "sector": "educacion",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "App de aprendizaje de idiomas con gamificación e IA; cotiza en Nasdaq (DUOL).",
+   "web": "https://www.duolingo.com",
+   "hitos": [
+    {
+     "fecha": "2026-11",
+     "texto": "Tercer trimestre 2026: usuarios diarios activos crecen 29 % anual",
+     "fuente": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26xpres.htm"
+    }
+   ],
+   "bing": [
+    "Duolingo"
+   ],
+   "claves": [
+    "duolingo"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "educacion",
+    "psicologia",
+    "ing-sistemas",
+    "marketing"
+   ],
+   "fuente_ficha": "https://www.sec.gov/Archives/edgar/data/0001562088/000162828026069474/q3fy26duolingo9-30x26xpres.htm"
+  },
+  {
+   "id": "speak",
+   "nombre": "Speak",
+   "pais": "US",
+   "sector": "educacion",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2016,
+   "que_hace": "App de inglés con tutor de IA para practicar conversación hablada.",
+   "web": "https://www.speak.com",
+   "rondas": [
+    {
+     "fecha": "2024-12",
+     "tipo": "Serie C",
+     "monto_usd": 78000000,
+     "inversionistas": [
+      "Accel (líder)",
+      "OpenAI Startup Fund",
+      "Khosla Ventures",
+      "Y Combinator"
+     ],
+     "fuente": "https://techcrunch.com/2024/12/10/openai-backed-speak-raises-78m-at-1b-valuation-to-help-users-learn-languages-by-talking-out-loud"
+    }
+   ],
+   "bing": [
+    "Speak app idiomas IA"
+   ],
+   "claves": [
+    "\\bspeak\\b.*(idiomas|ingles|openai|language|tutor)"
+   ],
+   "contexto": [
+    "openai",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "educacion",
+    "ing-sistemas",
+    "psicologia"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2024/12/10/openai-backed-speak-raises-78m-at-1b-valuation-to-help-users-learn-languages-by-talking-out-loud"
+  },
+  {
+   "id": "waymo",
+   "nombre": "Waymo",
+   "pais": "US",
+   "sector": "logistica",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Taxis robot sin conductor; 15 millones de viajes en 2025.",
+   "web": "https://waymo.com",
+   "rondas": [
+    {
+     "fecha": "2026-02",
+     "tipo": "Ronda de inversión (valuación US$126.000 M)",
+     "monto_usd": 16000000000,
+     "inversionistas": [
+      "Dragoneer",
+      "DST Global",
+      "Sequoia Capital",
+      "Alphabet"
+     ],
+     "fuente": "https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round"
+    }
+   ],
+   "bing": [
+    "Waymo robotaxi"
+   ],
+   "claves": [
+    "waymo"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-industrial",
+    "ing-electronica",
+    "ing-sistemas",
+    "ing-civil"
+   ],
+   "fuente_ficha": "https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round"
+  },
+  {
+   "id": "zipline",
+   "nombre": "Zipline",
+   "pais": "US",
+   "sector": "logistica",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2014,
+   "que_hace": "Entrega de productos y medicinas con drones autónomos.",
+   "web": "https://www.flyzipline.com",
+   "rondas": [
+    {
+     "fecha": "2026-03",
+     "tipo": "Serie H (extensión)",
+     "monto_usd": 200000000,
+     "inversionistas": [
+      "Paradigm"
+     ],
+     "fuente": "https://techcrunch.com/2026/03/23/zipline-snaps-up-another-200m-to-fuel-its-drone-delivery-expansion/"
+    },
+    {
+     "fecha": "2026-01",
+     "tipo": "Serie H (tramo inicial; valuación US$7.600 M)",
+     "monto_usd": 600000000,
+     "inversionistas": [
+      "Fidelity",
+      "Baillie Gifford",
+      "Valor Equity Partners",
+      "Tiger Global"
+     ],
+     "fuente": "https://techcrunch.com/2026/03/23/zipline-snaps-up-another-200m-to-fuel-its-drone-delivery-expansion/"
+    }
+   ],
+   "bing": [
+    "Zipline drones entrega"
+   ],
+   "claves": [
+    "zipline"
+   ],
+   "contexto": [
+    "drones?",
+    "walmart",
+    "drone delivery",
+    "entregas? con drones"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "ing-industrial",
+    "ing-electronica",
+    "salud"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2026/03/23/zipline-snaps-up-another-200m-to-fuel-its-drone-delivery-expansion/"
+  },
+  {
+   "id": "carbon-robotics",
+   "nombre": "Carbon Robotics",
+   "pais": "US",
+   "sector": "agro",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Robots que eliminan maleza con láser y visión por computadora.",
+   "web": "https://carbonrobotics.com",
+   "rondas": [
+    {
+     "fecha": "2024-10",
+     "tipo": "Serie D",
+     "monto_usd": 70000000,
+     "inversionistas": [
+      "BOND (líder)",
+      "NVentures",
+      "Anthos Capital",
+      "Fuse Venture Capital"
+     ],
+     "fuente": "https://agfundernews.com/carbon-robotics-eyes-new-regions-products-with-70m-raise-were-focused-very-intently-on-the-field"
+    }
+   ],
+   "bing": [
+    "Carbon Robotics LaserWeeder"
+   ],
+   "claves": [
+    "carbon robotics",
+    "laserweeder"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "agro",
+    "ing-electronica",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://agfundernews.com/carbon-robotics-eyes-new-regions-products-with-70m-raise-were-focused-very-intently-on-the-field"
+  },
+  {
+   "id": "pivot-bio",
+   "nombre": "Pivot Bio",
+   "pais": "US",
+   "sector": "agro",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Microbios modificados que dan nitrógeno a los cultivos y reducen fertilizante sintético.",
+   "web": "https://www.pivotbio.com",
+   "rondas": [
+    {
+     "fecha": "2021-07",
+     "tipo": "Serie D",
+     "monto_usd": 430000000,
+     "inversionistas": [
+      "DCVC (líder)",
+      "Temasek (líder)"
+     ],
+     "fuente": "https://techcrunch.com/2021/07/20/pivot-bio-rakes-in-430m-round-d-as-modified-microbes-prove-their-worth-in-agriculture"
+    }
+   ],
+   "bing": [
+    "Pivot Bio"
+   ],
+   "claves": [
+    "pivot bio"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "agro",
+    "biologia",
+    "ing-ambiental"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2021/07/20/pivot-bio-rakes-in-430m-round-d-as-modified-microbes-prove-their-worth-in-agriculture"
+  },
+  {
+   "id": "shopify",
+   "nombre": "Shopify",
+   "pais": "CA",
+   "sector": "comercio",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Plataforma para crear y operar tiendas en línea y físicas; GMV de US$119.000 M en un trimestre.",
+   "web": "https://www.shopify.com",
+   "hitos": [
+    {
+     "fecha": "2026-11",
+     "texto": "Tercer trimestre 2026: ingresos de US$3.742 M (+32 %) y GMV de US$119.145 M",
+     "fuente": "https://www.shopify.com/investors/press-releases/shopify-sustains-rapid-growth-with-revenue-up-32-and-free-cash-flow-margin-of-22"
+    }
+   ],
+   "bing": [
+    "Shopify"
+   ],
+   "claves": [
+    "shopify"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "negocios",
+    "marketing",
+    "ing-sistemas"
+   ],
+   "fuente_ficha": "https://www.shopify.com/investors/press-releases/shopify-sustains-rapid-growth-with-revenue-up-32-and-free-cash-flow-margin-of-22"
+  },
+  {
+   "id": "faire",
+   "nombre": "Faire",
+   "pais": "US",
+   "sector": "comercio",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": 2016,
+   "que_hace": "Mercado mayorista en línea que conecta tiendas minoristas con marcas independientes.",
+   "web": "https://www.faire.com",
+   "rondas": [
+    {
+     "fecha": "2025-12",
+     "tipo": "Oferta de compra a empleados (valuación US$5.200 M)",
+     "monto_usd": null,
+     "inversionistas": [
+      "WCM Investment Management (líder)",
+      "Baillie Gifford",
+      "True North Fund"
+     ],
+     "fuente": "https://www.digitalcommerce360.com/2025/12/05/b2b-marketplace-faire-reaches-5-2-billion-valuation/"
+    }
+   ],
+   "bing": [
+    "Faire marketplace mayorista"
+   ],
+   "claves": [
+    "\\bfaire\\b.*(marketplace|mayorista|wholesale|valuacion|ia)"
+   ],
+   "contexto": [
+    "marketplace",
+    "mayorista",
+    "wholesale",
+    "valuacion",
+    "startups?",
+    "emprendimiento",
+    "fintech",
+    "healthtech",
+    "edtech",
+    "agtech",
+    "foodtech"
+   ],
+   "ambiguo": true,
+   "carreras": [
+    "negocios",
+    "marketing",
+    "economia"
+   ],
+   "fuente_ficha": "https://www.digitalcommerce360.com/2025/12/05/b2b-marketplace-faire-reaches-5-2-billion-valuation/"
+  },
+  {
+   "id": "commonwealth-fusion-systems",
+   "nombre": "Commonwealth Fusion Systems",
+   "pais": "US",
+   "sector": "clima",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Desarrolla reactores de fusión nuclear con imanes superconductores para energía limpia.",
+   "web": "https://cfs.energy",
+   "rondas": [
+    {
+     "fecha": "2025-08",
+     "tipo": "Serie B2",
+     "monto_usd": 863000000,
+     "inversionistas": [
+      "Nvidia (NVentures)",
+      "Google",
+      "Breakthrough Energy Ventures",
+      "Mitsui & Co.",
+      "Mitsubishi"
+     ],
+     "fuente": "https://techcrunch.com/2025/08/28/nvidia-google-and-bill-gates-help-commonwealth-fusion-systems-raise-863m"
+    }
+   ],
+   "bing": [
+    "Commonwealth Fusion Systems fusión"
+   ],
+   "claves": [
+    "commonwealth fusion"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-electronica",
+    "ing-industrial",
+    "ing-ambiental"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2025/08/28/nvidia-google-and-bill-gates-help-commonwealth-fusion-systems-raise-863m"
+  },
+  {
+   "id": "form-energy",
+   "nombre": "Form Energy",
+   "pais": "US",
+   "sector": "clima",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Baterías de hierro-aire que almacenan energía de la red hasta 100 horas.",
+   "web": "https://formenergy.com",
+   "rondas": [
+    {
+     "fecha": "2026-08",
+     "tipo": "Serie G",
+     "monto_usd": 750000000,
+     "inversionistas": [
+      "T. Rowe Price (líder)",
+      "Sequoia Capital",
+      "Coatue",
+      "GE Vernova",
+      "Breakthrough Energy Ventures"
+     ],
+     "fuente": "https://techcrunch.com/2026/08/12/form-energy-raises-750m-to-build-more-100-hour-batteries-for-the-grid"
+    }
+   ],
+   "bing": [
+    "Form Energy baterías"
+   ],
+   "claves": [
+    "form energy"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-ambiental",
+    "ing-electronica",
+    "ing-industrial"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2026/08/12/form-energy-raises-750m-to-build-more-100-hour-batteries-for-the-grid"
+  },
+  {
+   "id": "openai",
+   "nombre": "OpenAI",
+   "pais": "US",
+   "sector": "software",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Desarrolla modelos de IA (ChatGPT) y los ofrece a empresas y personas.",
+   "web": "https://openai.com",
+   "rondas": [
+    {
+     "fecha": "2026-03",
+     "tipo": "Ronda (valuación US$852.000 M)",
+     "monto_usd": 122000000000,
+     "inversionistas": [
+      "SoftBank",
+      "Andreessen Horowitz",
+      "D.E. Shaw Ventures",
+      "MGX",
+      "TPG",
+      "T. Rowe Price",
+      "Amazon",
+      "Nvidia",
+      "Microsoft"
+     ],
+     "fuente": "https://techcrunch.com/2026/03/31/openai-not-yet-public-raises-3b-from-retail-investors-in-monster-122b-fund-raise/"
+    }
+   ],
+   "bing": [
+    "OpenAI"
+   ],
+   "claves": [
+    "openai",
+    "chatgpt"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-sistemas",
+    "ing-industrial",
+    "negocios"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2026/03/31/openai-not-yet-public-raises-3b-from-retail-investors-in-monster-122b-fund-raise/"
+  },
+  {
+   "id": "databricks",
+   "nombre": "Databricks",
+   "pais": "US",
+   "sector": "software",
+   "etapa": "escala",
+   "estado": "activa",
+   "anio": null,
+   "que_hace": "Plataforma de datos e IA para que las empresas analicen y usen sus datos.",
+   "web": "https://www.databricks.com",
+   "rondas": [
+    {
+     "fecha": "2025-12",
+     "tipo": "Serie L",
+     "monto_usd": 4000000000,
+     "inversionistas": [
+      "Insight Partners (líder)",
+      "Fidelity (líder)",
+      "J.P. Morgan Asset Management (líder)",
+      "a16z",
+      "BlackRock",
+      "Thrive Capital"
+     ],
+     "fuente": "https://techcrunch.com/2025/12/16/databricks-raises-4b-at-134b-valuation-as-its-ai-business-heats-up"
+    }
+   ],
+   "bing": [
+    "Databricks"
+   ],
+   "claves": [
+    "databricks"
+   ],
+   "ambiguo": false,
+   "carreras": [
+    "ing-sistemas",
+    "ing-industrial",
+    "economia"
+   ],
+   "fuente_ficha": "https://techcrunch.com/2025/12/16/databricks-raises-4b-at-134b-valuation-as-its-ai-business-heats-up"
+  }
+ ]
+}

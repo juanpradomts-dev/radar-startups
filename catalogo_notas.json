@@ -1,0 +1,74 @@
+{
+ "peru_excluidas": [
+  {
+   "nombre": "Favo",
+   "motivo": "Cerró: dejó Brasil en jun-2022 y cerró en Perú el 29-feb-2024 (había recaudado una semilla y una Serie A liderada por Tiger Global).",
+   "fuente": "https://www.contxto.com/en/peru/peruvian-online-supermarket-favo-shuts-down-after-five-years/"
+  },
+  {
+   "nombre": "Kiwi (financiamiento de salud)",
+   "motivo": "Sede en Miami; solo apunta al mercado peruano (US$2 M capital + US$8 M deuda, 2025).",
+   "fuente": "https://latamlist.com/kiwi-raises-10m-and-launches-in-peru/"
+  },
+  {
+   "nombre": "Hapi",
+   "motivo": "Raíces peruanas pero sede en San Francisco (resultado de búsqueda sobre LatamList/Valora Analitik; no abrí la fuente primaria).",
+   "fuente": "https://latamlist.com/hapi-raises-1-6m-to-improve-its-product-and-grow/"
+  },
+  {
+   "nombre": "PathPilot",
+   "motivo": "Fundador peruano (YC, US$1,3 M pre-semilla 2025) pero operación central en EE. UU.",
+   "fuente": "https://forbes.pe/negocios/2025-09-05/peruano-que-trabajo-en-facebook-cerro-una-ronda-de-us13-millones-para-acelerar-su-startup-de-agentes-de-ia/"
+  },
+  {
+   "nombre": "Akua",
+   "motivo": "Semilla US$8,5 M (oct-2025) pero la nota de Gestión no dice sede ni fundadores; no verificado como peruano.",
+   "fuente": "https://gestion.pe/tu-dinero/paytech-akua-se-financia-por-us-13-millones-para-expandirse-en-peru-y-la-region-noticia/"
+  },
+  {
+   "nombre": "Zubale",
+   "motivo": "Fundada en México; Perú es solo uno de sus mercados.",
+   "fuente": "https://techcrunch.com/2023/11/30/zubale-software-retailers-e-commerce-latin-america/"
+  },
+  {
+   "nombre": "Fitco",
+   "motivo": "Semilla US$350 mil en 2018 (LatamList), pero sin noticias posteriores a 2021 que confirmen que sigue activa.",
+   "fuente": "https://latamlist.com/?p=975"
+  },
+  {
+   "nombre": "Turbodega",
+   "motivo": "Semilla US$3 M en nov-2021 (El Referente), pero sin noticias posteriores y el dominio turbodega.com aparece en venta; estado no verificado.",
+   "fuente": "https://elreferente.es/?p=69923"
+  },
+  {
+   "nombre": "Gojom",
+   "motivo": "Pre-Serie A de US$1 M en nov-2021 (Forbes Perú), pero el dominio gojom.com aparece en venta y no hay noticias posteriores; estado no verificado.",
+   "fuente": "https://forbes.pe/negocios/2021-11-24/gojom-la-proptech-peruana-que-conquista-el-mercado-colombiano-y-levanto-us1-millon/"
+  },
+  {
+   "nombre": "Moventi",
+   "motivo": "Consultora de TI (170 empleados), no una startup; levantó US$1,2 M en 2026.",
+   "fuente": "https://ecosistemastartup.com/?p=103425"
+  },
+  {
+   "nombre": "Prestapyme",
+   "motivo": "Duplicado de Prestamype (misma ronda pre-Serie A de US$5 M, mismos inversionistas y CEO). Fusionada en la ficha 'prestamype'.",
+   "fuente": "https://elreferente.es/?p=135777"
+  },
+  {
+   "nombre": "Yaqua",
+   "motivo": "PitchBook (resultado de búsqueda, no abierto) la marca como fuera de operación en mayo 2026; sin verificar.",
+   "fuente": "https://pitchbook.com/profiles/investor/222103-27"
+  },
+  {
+   "nombre": "Comunal, Kuntur, Tumi, Quipu, Ayni, Nubox, Fondeadora",
+   "motivo": "No encontré fuente verificable de startup peruana con ese nombre (Nubox es chilena; Fondeadora, mexicana).",
+   "fuente": null
+  }
+ ],
+ "retiradas": [
+  "syntax: solo tenía la lista de Failory, sin ronda ni fecha"
+ ],
+ "notas_peru": "Catalogo de 32 startups (meta de 35 no alcanzada: preferi no rellenar con fichas sin fuente). Verificado el 2026-12-03. Cada ronda/hito cita una URL que abri (WebFetch o curl) y que dice lo indicado. Fuentes que dieron 403/418 y NO se usan: elreferente (Crehana), gob.pe/proinnovate 930760 y 1410665, modaes. 'web' es null cuando no pude confirmar el dominio (smartdoctor.la, que citaba Andina, hoy redirige a un sitio ajeno). Etapas: presemilla = sin ronda institucional o solo fondos concursables/aceleradora. Culqi, Rextie, Prestamype y Monnet tienen clasificacion editorial discutible (ver nota de cada ficha). Sectores flojos en rondas: salud, clima y agro tienen casi solo fondos concursables (ProInnovate/StartUp Peru). Aceleradoras verificadas: StartUp Peru/ProInnovate (Smart Doctor, Tinnitus Peru, Cirkula, YakuSmart, Space AG); UTEC Ventures y Seedstars (Manzana Verde); Y Combinator (Apurata, OlaClick); 500 Startups (Talently); Techstars (Eolic Wall). Wayra, Endeavor y Kunan (aceleradora) no los pude verificar en ninguna ficha. Cifras de totales (CB Insights, Failory) discrepan de las notas de prensa; se uso la nota mas primaria y se anoto la discrepancia. Los campos bing/claves/contexto/ambiguo son propuestas mias, no probadas contra Bing News.",
+ "notas_latam_mundo": "Verificado con WebFetch (abrió la URL y dice el dato): todas las rondas e hitos listados, salvo lo indicado. Dudas: (1) pais de Telepatia (CO), Leona Health (MX), Eden (MX), Solfium (MX), Mendel (MX) y BeConfident (BR) NO lo dice la fuente: es inferencia (equipo/operación principal). (2) anio=null cuando ninguna fuente abierta lo daba. Nubank 2013 y Speak 2016 son inferencia del texto ('hace 13 años' / '8 años en 2024'). (3) Monto de Zipline Serie H tramo inicial (600M) = 800M total menos 200M extensión, según TechCrunch. (4) Grao Direto: etapa 'escala' porque AgTech Navigator/VCBacked la llaman Serie B (no abierto); LatamList no da el tipo. Mattilda 'serie_a' viene de un titular de FinTech Futures no abierto; el dato sourced es la deuda de US$50M de Lendable (no es capital). Solvento 'serie_a' por su Serie A de nov-2024 (solo en buscador); lo sourced es financiamiento BBVA Spark US$25M (deuda, según otras fuentes). (5) Stripe, Revolut y Faire: operaciones secundarias (tender/venta de empleados), monto_usd null. Abridge: la valuación US$5.300M no se pudo abrir (403 en Becker's/Fierce), solo el blog oficial con monto y lideres. (6) Pivot Bio: su ultima ronda verificable es de 2021 (sin ronda nueva en busquedas); Kavak/Plata/OpenAI/Zipline/Databricks tienen rondas posteriores en prensa que no se abrieron (Plata US$250M oct-2025, Zipline US$1.500M nov-2026, Databricks ~US$188-190B jul-ago 2026, OpenAI US$1,25 billones nov-2026) y NO se incluyeron. (7) Rappi: sin ronda 2024-26 abierta (prestamo US$100M ago-2025 solo en resultados de busqueda). Rappi anio null. (8) Webs oficiales ('web') no fueron cargadas una a una: son las URL corporativas conocidas; verificar antes de publicar. Dominios de Eden, Leona, Telepatia, Calice, Ginia, Primero, Vambe, BeConfident, Mendel, Kilimo, Solvento, Mattilda son especialmente inciertos. (9) Fechas 'fecha' de ronda = fecha de la nota fuente, no necesariamente de cierre. Flexport descartado (ultima ronda verificable de 2019)."
+}

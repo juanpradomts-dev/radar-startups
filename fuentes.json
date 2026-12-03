@@ -1,0 +1,313 @@
+{
+ "nota": "Feeds RSS de noticias de startups. region = de dónde es el medio; local = medio especializado de la región: si la noticia no nombra ningún lugar, se le asigna esa región. Se respeta robots.txt de cada medio. especializado = medio dedicado a startups: un titular de ronda, fondo o compra basta para entrar.",
+ "feeds": [
+  {
+   "nombre": "TechCrunch Startups",
+   "url": "https://techcrunch.com/category/startups/feed/",
+   "nivel": 1,
+   "idioma": "en",
+   "region": "mu",
+   "local": false,
+   "especializado": true
+  },
+  {
+   "nombre": "TechCrunch Fundraising",
+   "url": "https://techcrunch.com/category/fundraising/feed/",
+   "nivel": 1,
+   "idioma": "en",
+   "region": "mu",
+   "local": false,
+   "especializado": true
+  },
+  {
+   "nombre": "TechCrunch Venture",
+   "url": "https://techcrunch.com/category/venture/feed/",
+   "nivel": 1,
+   "idioma": "en",
+   "region": "mu",
+   "local": false,
+   "especializado": true
+  },
+  {
+   "nombre": "EU-Startups",
+   "url": "https://www.eu-startups.com/feed/",
+   "nivel": 2,
+   "idioma": "en",
+   "region": "mu",
+   "local": false,
+   "especializado": true
+  },
+  {
+   "nombre": "Rest of World",
+   "url": "https://restofworld.org/feed/latest",
+   "nivel": 1,
+   "idioma": "en",
+   "region": "mu",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "Launch HN (Y Combinator)",
+   "url": "https://hnrss.org/launches",
+   "nivel": 2,
+   "idioma": "en",
+   "region": "mu",
+   "local": false,
+   "especializado": true
+  },
+  {
+   "nombre": "LatamList",
+   "url": "https://latamlist.com/feed/",
+   "nivel": 1,
+   "idioma": "en",
+   "region": "la",
+   "local": true,
+   "especializado": true
+  },
+  {
+   "nombre": "LAVCA",
+   "url": "https://www.lavca.org/feed/",
+   "nivel": 1,
+   "idioma": "en",
+   "region": "la",
+   "local": true,
+   "especializado": true
+  },
+  {
+   "nombre": "iupana",
+   "url": "https://iupana.com/feed/",
+   "nivel": 2,
+   "idioma": "es",
+   "region": "la",
+   "local": true,
+   "especializado": true
+  },
+  {
+   "nombre": "Ecosistema Startup",
+   "url": "https://ecosistemastartup.com/feed/",
+   "nivel": 2,
+   "idioma": "es",
+   "region": "la",
+   "local": false,
+   "especializado": true
+  },
+  {
+   "nombre": "Bloomberg Línea",
+   "url": "https://www.bloomberglinea.com/arc/outboundfeeds/rss/?outputType=xml",
+   "nivel": 1,
+   "idioma": "es",
+   "region": "la",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "NeoFeed",
+   "url": "https://neofeed.com.br/feed/",
+   "nivel": 2,
+   "idioma": "pt",
+   "region": "la",
+   "local": true,
+   "especializado": false
+  },
+  {
+   "nombre": "Startups.com.br",
+   "url": "https://startups.com.br/feed/",
+   "nivel": 2,
+   "idioma": "pt",
+   "region": "la",
+   "local": true,
+   "especializado": true
+  },
+  {
+   "nombre": "Gestión",
+   "url": "https://gestion.pe/arcio/rss/",
+   "nivel": 1,
+   "idioma": "es",
+   "region": "pe",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "Gestión Economía",
+   "url": "https://gestion.pe/arcio/rss/category/economia/",
+   "nivel": 1,
+   "idioma": "es",
+   "region": "pe",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "Semana Económica",
+   "url": "https://semanaeconomica.com/feed",
+   "nivel": 1,
+   "idioma": "es",
+   "region": "pe",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "El Comercio Tecnología",
+   "url": "https://elcomercio.pe/arcio/rss/category/tecnologia/",
+   "nivel": 1,
+   "idioma": "es",
+   "region": "pe",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "Andina",
+   "url": "https://andina.pe/agencia/rss/1.xml",
+   "nivel": 2,
+   "idioma": "es",
+   "region": "pe",
+   "local": false,
+   "especializado": false
+  },
+  {
+   "nombre": "Perú Retail",
+   "url": "https://www.peru-retail.com/feed/",
+   "nivel": 2,
+   "idioma": "es",
+   "region": "pe",
+   "local": false,
+   "especializado": false
+  }
+ ],
+ "busquedas": [
+  {
+   "q": "startup peruana",
+   "local": true
+  },
+  {
+   "q": "startup Perú ronda de inversión",
+   "local": true
+  },
+  {
+   "q": "emprendimiento peruano inversión",
+   "local": true
+  },
+  {
+   "q": "fintech peruana",
+   "local": true
+  },
+  {
+   "q": "ProInnóvate startups",
+   "local": true
+  },
+  {
+   "q": "startup latinoamericana levanta millones",
+   "local": true
+  },
+  {
+   "q": "Latin America startup raises",
+   "local": false
+  },
+  {
+   "q": "LatAm fintech raises",
+   "local": false
+  },
+  {
+   "q": "Peru startup",
+   "local": false
+  },
+  {
+   "q": "seed round Latin America startup",
+   "local": false
+  }
+ ],
+ "medios_nivel1": [
+  "AP News",
+  "Andina",
+  "Ars Technica",
+  "Associated Press",
+  "Axios",
+  "BBC",
+  "Bloomberg",
+  "Bloomberg Línea",
+  "CNBC",
+  "Canary Media",
+  "Clarín",
+  "Crunchbase News",
+  "El Comercio",
+  "El País",
+  "El Peruano",
+  "El Tiempo",
+  "Electrek",
+  "Expansión",
+  "Financial Times",
+  "Forbes",
+  "Fortune",
+  "Gestión",
+  "IEEE Spectrum",
+  "Infobae",
+  "LAVCA",
+  "La Nación",
+  "La República",
+  "La Tercera",
+  "LatamList",
+  "MIT Technology Review",
+  "Nature",
+  "Nikkei Asia",
+  "Perú21",
+  "RPP",
+  "Rest of World",
+  "Reuters",
+  "STAT",
+  "Science",
+  "Semana Económica",
+  "SpaceNews",
+  "Supply Chain Dive",
+  "TechCrunch",
+  "The Economist",
+  "The Guardian",
+  "The New York Times",
+  "The Robot Report",
+  "The Verge",
+  "The Wall Street Journal",
+  "Valor Económico",
+  "WSJ",
+  "Wired"
+ ],
+ "medios_excluidos": [
+  "Motley Fool",
+  "The Motley Fool",
+  "Zacks",
+  "Benzinga",
+  "MarketBeat",
+  "Seeking Alpha",
+  "InvestorPlace",
+  "TipRanks",
+  "Simply Wall St",
+  "openPR",
+  "EIN Presswire",
+  "AInvest",
+  "Investing.com",
+  "TradingView",
+  "Barchart",
+  "24/7 Wall St.",
+  "Insider Monkey",
+  "GuruFocus",
+  "FX Leaders",
+  "CoinCentral",
+  "Finbold",
+  "The Economic Times Markets",
+  "Stocktwits",
+  "WebProNews",
+  "Devdiscourse",
+  "Startup Fortune",
+  "note",
+  "The Tech Edvocate",
+  "Analytics Insight",
+  "tradersunion",
+  "finance.biggo",
+  "Stock Titan",
+  "stockstotrade",
+  "financialcontent",
+  "Futubull News",
+  "Crypto Briefing",
+  "Geeky Gadgets",
+  "Morning Overview on MSN",
+  "Morning Overview",
+  "Knowridge Science Report"
+ ]
+}

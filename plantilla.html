@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Startups · qué startups se mueven en Perú y Latinoamérica</title>
+<meta name="description" content="Startups de Perú, Latinoamérica y el mundo por sector y etapa: quién levanta dinero, en qué sectores entra la inversión y qué huecos quedan en Perú. Se actualiza solo cada 3 horas. Proyecto estudiantil.">
+<link rel="canonical" href="https://juanpradomts-dev.github.io/radar-startups/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Radar de Startups">
+<meta property="og:title" content="Radar de Startups">
+<meta property="og:description" content="Qué startups se mueven en Perú, Latinoamérica y el mundo, dónde entra el dinero y qué huecos quedan. Se actualiza solo.">
+<meta property="og:url" content="https://juanpradomts-dev.github.io/radar-startups/">
+<meta property="og:image" content="https://juanpradomts-dev.github.io/radar-startups/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radar circular dividido en sectores, con puntos naranjas para Perú y azules para Latinoamérica">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1D428A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icono-180.png" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* identidad UCSUR (cientifica.edu.pe): naranja #F56200 y azul #1D428A */
+  --azul:#1D428A; --azul-noche:#0D2960; --azul-dato:#2557A8; --azul-suave:#E8EEF8; --azul-texto:#C3D0EA;
+  --naranja:#F56200; --naranja-texto:#B84A00; --naranja-suave:#FFF0E5; --sobre-naranja:#0A1F47;
+  --fondo:#F3F6FB; --tarjeta:#FFFFFF; --tinta:#14213D; --tinta-2:#34435E; --muted:#56657E; --linea:#DCE3EE; --linea-2:#EAEFF6; --plano:#F6F8FC;
+  /* regiones: Perú naranja, Latinoamérica azul, mundo gris azulado */
+  --r-pe:#F56200; --r-la:#1D428A; --r-mu:#66758F;
+  /* tipos de noticia */
+  --t-ronda:#0F8A5F; --t-fondo:#4A3AA7; --t-adquisicion:#2557A8; --t-premio:#C98A00; --t-alerta:#C2362F; --t-lanzamiento:#1BAF7A; --t-otro:#A7B1C2;
+  --radio:16px; --sombra:0 1px 2px rgba(20,33,61,.05),0 8px 24px rgba(20,33,61,.07);
+  --curva:cubic-bezier(.16,.84,.24,1);
+  --f-tit:"Montserrat",system-ui,sans-serif; --f-txt:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 var(--f-txt);-webkit-font-smoothing:antialiased}
+::selection{background:#FFD9BF;color:var(--tinta)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--f-tit);letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--naranja);outline-offset:2px;border-radius:6px}
+*{scrollbar-width:thin;scrollbar-color:#B8C4D6 transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#B8C4D6;border-radius:9px;border:2px solid var(--fondo)}
+.icono{width:1.1em;height:1.1em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.envoltura{max-width:1400px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){.envoltura{padding:0 14px}.radar-caja{padding:12px 8px 8px}.buscar{max-width:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.oculto{display:none!important}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.caja{background:var(--tarjeta);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:var(--sombra)}
+
+/* ---------- barra superior ---------- */
+.barra{background:var(--azul);color:#fff}
+.barra .envoltura{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 18px;padding-top:16px;padding-bottom:16px}
+.marca{display:flex;align-items:center;gap:12px;min-width:0}
+.marca svg{width:42px;height:42px;flex:none}
+.marca h1{font-size:23px;font-weight:800;line-height:1.1;color:#fff}
+.marca p{margin:2px 0 0;font-size:14.5px;color:var(--azul-texto);line-height:1.35;max-width:58ch}
+.nav{display:flex;gap:2px;justify-content:flex-end;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:999px;transition:background .15s;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.estado{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;font-size:14px;color:#fff;white-space:nowrap;margin:0}
+.estado .luz{width:8px;height:8px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 3px rgba(61,220,151,.25)}
+.estado .luz.tarde{background:#FFC24D;box-shadow:0 0 0 3px rgba(255,194,77,.25)}
+.estado .luz.vieja{background:#FF7A70;box-shadow:0 0 0 3px rgba(255,122,112,.25)}
+@media (max-width:1100px){.barra .envoltura{grid-template-columns:1fr auto}.nav{grid-column:1/-1;justify-content:flex-start;margin-left:-12px}}
+@media (max-width:640px){.barra .envoltura{grid-template-columns:1fr;gap:6px;padding-top:12px;padding-bottom:12px}.marca svg{width:36px;height:36px}.marca h1{font-size:20px}.marca p{font-size:13.5px}
+  .nav{margin-left:-10px;gap:0}.nav a{font-size:14px;padding:6px 9px}.estado{justify-self:start;font-size:13px;padding:5px 12px;white-space:normal}}
+
+/* ---------- cifras ---------- */
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media (max-width:760px){.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cifra{padding:12px 16px}
+.cifra b{display:block;font-family:var(--f-tit);font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifra span{font-size:14px;color:var(--muted)}
+
+/* ---------- tablero ---------- */
+.tablero{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;margin-top:18px}
+@media (max-width:1000px){.tablero{grid-template-columns:minmax(0,1fr)}}
+.radar-caja{padding:14px 14px 10px}
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:2px 4px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:6px 12px;font-size:14.5px;cursor:pointer;transition:background .15s,border-color .15s,color .15s;line-height:1.2;min-height:36px}
+.chip .n{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip:hover{border-color:#B8C4D6}
+.chip[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.chip[aria-pressed="true"] .n{color:var(--azul-texto)}
+.chip[aria-pressed="true"].r-pe{background:var(--naranja);border-color:var(--naranja);color:var(--sobre-naranja)}
+.chip[aria-pressed="true"].r-pe .n{color:var(--sobre-naranja)}
+.bola{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff}
+.chip[aria-pressed="true"] .bola{box-shadow:0 0 0 2px #fff}
+.bola.pe{background:var(--r-pe)}.bola.la{background:var(--r-la)}.bola.mu{background:var(--r-mu)}
+.selector{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:14px;font-weight:700;color:var(--tinta-2);min-width:0;max-width:100%}
+.selector select{max-width:100%;min-width:0}
+.selector select{appearance:none;border:1.5px solid var(--azul);border-radius:10px;padding:7px 34px 7px 11px;font-size:14.5px;font-weight:600;color:var(--tinta);cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D428A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/15px}
+.buscar{position:relative;flex:1 1 180px;max-width:280px}
+.buscar input{width:100%;border:1px solid var(--linea);background:var(--fondo);border-radius:10px;padding:8px 12px 8px 34px;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s,background .15s}
+.buscar input:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(29,66,138,.14);background:#fff}
+.buscar .icono{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.resumen-filtro{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);padding:0 6px;min-height:28px}
+.btn-txt{background:none;border:0;padding:4px 2px;color:var(--azul);font-weight:700;cursor:pointer;font-size:14px}
+.btn-txt:hover{text-decoration:underline}
+.radar-svg{display:block;width:100%;height:auto;max-height:min(860px,calc(100vh - 110px));aspect-ratio:1190/920;margin:0 auto;user-select:none}
+.radar-svg .sector-lbl{font-family:var(--f-tit);font-weight:700;font-size:25px;fill:var(--tinta-2);cursor:pointer}
+.radar-svg .sector-lbl:hover,.radar-svg .sector-lbl.activo{fill:var(--naranja-texto)}
+.radar-svg .anillo-lbl{font-size:17px;fill:var(--muted);font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.radar-svg .punto{cursor:pointer;outline:none}
+.radar-svg .punto circle{stroke:#fff;stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.radar-svg .punto circle{transition:opacity .2s,transform .25s var(--curva)}}
+.lectura{margin:0 6px 4px;font-size:14.5px;color:var(--tinta-2)}
+.lectura b{color:var(--tinta)}
+.solo-movil{display:none}
+@media (max-width:640px){.radar-svg .sector-lbl{font-size:40px}.radar-svg .punto text{display:none}.solo-movil{display:block}}
+.radar-svg .punto:hover circle,.radar-svg .punto:focus-visible circle{transform:scale(1.25)}
+.radar-svg .punto:focus-visible circle{stroke:var(--tinta);stroke-width:3}
+.radar-svg .punto.apagado{opacity:.12;pointer-events:none}
+.radar-svg .punto text{font-size:16.5px;font-weight:700;fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.leyenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--tinta-2);padding:4px 4px 2px;margin:0;list-style:none}
+.leyenda li{display:inline-flex;align-items:center;gap:6px}
+.globo{position:fixed;z-index:40;pointer-events:none;background:var(--tinta);color:#fff;border-radius:10px;padding:8px 11px;font-size:14px;max-width:280px;box-shadow:0 6px 20px rgba(13,41,96,.25);opacity:0;transition:opacity .12s}
+.globo.ver{opacity:1}
+.globo b{display:block;font-family:var(--f-tit);font-size:14.5px}
+.globo span{color:#C3D0EA}
+
+/* lateral */
+.lateral{display:grid;gap:18px}
+.bloque{padding:16px}
+.bloque h2{font-size:17px;font-weight:700}
+.bloque .sub{font-size:14px;color:var(--muted);margin:3px 0 10px}
+.lista-mov{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lista-mov button{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:none;border:0;border-radius:10px;padding:8px 6px;text-align:left;cursor:pointer;transition:background .15s}
+.lista-mov button:hover{background:var(--plano)}
+.lista-mov .nom{font-weight:700;line-height:1.2}
+.lista-mov .det{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.medidor{font-family:var(--f-tit);font-weight:800;font-variant-numeric:tabular-nums;font-size:17px;color:var(--azul)}
+.como dl{margin:8px 0 0;display:grid;gap:8px;font-size:14.5px}
+.como dt{font-weight:700;color:var(--tinta)}
+.como dd{margin:0;color:var(--tinta-2)}
+
+/* ---------- secciones ---------- */
+section.seccion{margin-top:34px;scroll-margin-top:12px}
+.seccion>h2{font-size:24px;font-weight:800}
+.seccion>.intro{color:var(--tinta-2);margin:4px 0 14px;max-width:80ch}
+.rejilla-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:1100px){.rejilla-3{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.rejilla-3{grid-template-columns:1fr}}
+.tarjeta{padding:18px}
+.tarjeta h3{font-size:18px;font-weight:800}
+.tarjeta .sub{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.barras{display:grid;gap:9px}
+.fila-barra{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center;font-size:14px}
+.fila-barra .eti{font-weight:600;color:var(--tinta-2);line-height:1.2}
+.pista-barra{display:grid;gap:3px}
+.barra-h{height:10px;border-radius:5px;background:var(--linea-2);position:relative;overflow:hidden}
+.barra-h i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.barra-h.pe i{background:var(--r-pe)}.barra-h.la i{background:var(--r-la)}
+.num-barra{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nota{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+.nota.alerta{color:var(--naranja-texto)}
+.hueco{border:1px solid var(--linea);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.hueco b{font-family:var(--f-tit)}
+.hueco p{margin:3px 0 0;font-size:14px;color:var(--tinta-2)}
+.hueco.si{border-color:#F7B98C;background:var(--naranja-suave)}
+.regla{margin-top:10px;font-size:13.5px;color:var(--tinta-2)}
+.regla summary{color:var(--azul);font-weight:700}
+.regla p{margin:6px 0 0}
+.lista-simple{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+.lista-simple li{display:grid;gap:1px}
+.lista-simple .det{font-size:13px;color:var(--muted)}
+
+/* noticias */
+.pestanas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.noticias{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.noticia{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.noticia h3{font-family:var(--f-txt);font-size:16px;font-weight:700;line-height:1.32;letter-spacing:0}
+.noticia h3 a{text-decoration:none}
+.noticia h3 a:hover{text-decoration:underline}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted)}
+.etq{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--plano);color:var(--tinta-2)}
+.etq::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--t-otro))}
+.monto{font-weight:800;color:var(--t-ronda);font-variant-numeric:tabular-nums}
+.st-chip{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700;cursor:pointer;color:var(--azul)}
+.st-chip:hover{border-color:var(--azul)}
+.vacio{color:var(--muted);font-size:15px;padding:18px;border:1px dashed var(--linea);border-radius:12px;background:#fff}
+
+/* tabla */
+.tabla-caja{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:760px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--linea-2);vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--plano);position:sticky;top:0}
+th button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+th[aria-sort] button{color:var(--azul)}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+th.num{text-align:right}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:var(--plano)}
+td .nom{font-weight:700;color:var(--tinta)}
+.btn-fila{background:none;border:0;padding:0;cursor:pointer;font:inherit;text-align:left}
+.btn-fila:hover{color:var(--azul);text-decoration:underline}
+
+/* metodología */
+.metodo{padding:18px 20px;font-size:15px;color:var(--tinta-2)}
+.metodo h3{font-size:16px;margin-top:14px;color:var(--tinta)}
+.metodo h3:first-child{margin-top:0}
+.metodo p,.metodo ul{margin:6px 0}
+.pie{margin:40px 0 30px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* ficha */
+dialog.ficha{border:0;padding:0;border-radius:20px;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 30px 80px rgba(13,41,96,.35);color:var(--tinta)}
+dialog.ficha::backdrop{background:rgba(13,41,96,.35);backdrop-filter:blur(4px)}
+@media (prefers-reduced-motion:no-preference){dialog.ficha[open]{animation:entra .28s var(--curva)}@keyframes entra{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}}
+.ficha-cab{position:sticky;top:0;background:#fff;padding:18px 22px 12px;border-bottom:1px solid var(--linea-2);display:grid;grid-template-columns:1fr auto;gap:10px;z-index:1}
+.ficha-cab h2{font-size:24px;font-weight:800}
+.ficha-cab .chips{margin-top:8px}
+.ficha-cab .chips span{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--plano);color:var(--tinta-2)}
+.cerrar{width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:#fff;cursor:pointer;display:grid;place-items:center}
+.cerrar:hover{background:var(--plano)}
+.ficha-cuerpo{padding:16px 22px 22px;display:grid;gap:18px}
+.ficha-cuerpo h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.que{font-size:17px;margin:0}
+.impulso-fila{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.impulso-num{font-family:var(--f-tit);font-weight:800;font-size:40px;line-height:1;color:var(--azul)}
+.impulso-num small{display:block;font-size:13px;font-weight:600;color:var(--muted);font-family:var(--f-txt)}
+.comp{display:grid;gap:6px;font-size:13.5px}
+.comp .fila-barra{grid-template-columns:100px 1fr}
+.comp .barra-h i{background:var(--azul-dato)}
+.rondas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rondas li{border:1px solid var(--linea-2);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.rondas .linea1{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.rondas .inv{color:var(--tinta-2);font-size:13.5px;margin-top:2px}
+.fuente{font-size:13px;color:var(--azul);font-weight:600}
+.mini-not{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mini-not li{font-size:14.5px}
+.mini-not a{font-weight:600}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="envoltura">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#fff"/><g fill="none" stroke="#1D428A" stroke-opacity=".35" stroke-width="1.5"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><path d="M24 2v44M2 24h44M8.4 8.4l31.2 31.2M39.6 8.4 8.4 39.6"/></g><circle cx="31" cy="13" r="3.6" fill="#F56200"/><circle cx="14" cy="18" r="3" fill="#1D428A"/><circle cx="33" cy="31" r="2.8" fill="#1D428A"/><circle cx="17" cy="33" r="3.2" fill="#F56200"/></svg>
+      <div><h1>Radar de Startups</h1><p>Qué startups se mueven en Perú, Latinoamérica y el mundo, y dónde entra el dinero. Se actualiza solo cada 3 horas.</p></div>
+    </div>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#radar">Radar</a><a href="#decidir">Para decidir</a><a href="#ultimo">Lo último</a><a href="#todas">Todas</a><a href="#metodo">Cómo funciona</a>
+    </nav>
+    <p class="estado" id="estado"><span class="luz" id="luz"></span><span id="estado-txt">Cargando…</span></p>
+  </div>
+</header>
+
+<main class="envoltura">
+  <div class="cifras" id="cifras"></div>
+
+  <div class="tablero" id="radar">
+    <div class="caja radar-caja">
+      <div class="controles">
+        <div class="chips" role="group" aria-label="Región" id="f-region"></div>
+        <label class="selector">¿Qué estudias?
+          <select id="f-carrera"><option value="">Todas las carreras</option></select>
+        </label>
+        <label class="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr">Buscar startup</span><input id="f-buscar" type="search" placeholder="Buscar startup o inversionista" autocomplete="off"></label>
+      </div>
+      <div class="resumen-filtro"><span id="resumen-filtro" aria-live="polite"></span><button class="btn-txt oculto" id="limpiar" type="button">Quitar filtros</button></div>
+      <p class="lectura"><b>Rebanada</b> = sector · <b>del centro hacia afuera</b> = pre-semilla, semilla, Serie A y escala · <b>color</b> = región · <b>tamaño</b> = impulso</p>
+      <p class="lectura solo-movil">En el celular es más cómodo usar la lista «Se mueven ahora» o la tabla «Todas las startups».</p>
+      <svg class="radar-svg" id="radar-svg" viewBox="-95 40 1190 920" role="img" aria-labelledby="radar-tit radar-desc">
+        <title id="radar-tit">Radar de startups por sector y etapa</title>
+        <desc id="radar-desc">Cada rebanada es un sector; al centro las startups más jóvenes y hacia afuera las que ya escalan. La lista completa está en la tabla «Todas las startups».</desc>
+      </svg>
+      <ul class="leyenda">
+        <li><span class="bola pe"></span>Perú</li><li><span class="bola la"></span>Latinoamérica</li><li><span class="bola mu"></span>Mundo (referentes)</li>
+        <li>Haz clic o toca un punto para ver su ficha</li>
+      </ul>
+    </div>
+    <aside class="lateral">
+      <div class="caja bloque">
+        <h2>Se mueven ahora</h2>
+        <p class="sub" id="mov-sub">Las de más impulso con los filtros actuales.</p>
+        <ol class="lista-mov" id="lista-mov"></ol>
+      </div>
+      <div class="caja bloque como">
+        <h2>Cómo se lee</h2>
+        <dl>
+          <dt>Rebanadas</dt><dd>Los 8 sectores. Haz clic en el nombre de uno para filtrarlo.</dd>
+          <dt>Anillos</dt><dd>La etapa, como los anillos de un árbol: al centro las recién nacidas (pre-semilla) y hacia afuera semilla, Serie A y las que ya escalan (Serie B o más, compradas o en bolsa).</dd>
+          <dt>Tamaño</dt><dd>Impulso de 0 a 100: noticias recientes, si van en aumento y dinero levantado en 12 meses.</dd>
+        </dl>
+      </div>
+    </aside>
+  </div>
+
+  <section class="seccion" id="decidir">
+    <h2>Para decidir</h2>
+    <p class="intro">Si piensas emprender o buscar trabajo en una startup: en qué sectores entra el dinero, dónde hay pocas startups peruanas y quién invierte aquí.</p>
+    <div class="rejilla-3">
+      <article class="caja tarjeta"><h3>Dónde entra el dinero</h3><p class="sub">Rondas de inversión publicadas en noticias en los últimos 90 días, por sector.</p><div id="dinero"></div></article>
+      <article class="caja tarjeta"><h3>Pistas de huecos en Perú</h3><p class="sub">Sectores que se mueven en Latinoamérica y donde Perú tiene pocas startups.</p><div id="huecos"></div></article>
+      <article class="caja tarjeta"><h3>Quién invierte en Perú</h3><p class="sub">Fondos y aceleradoras en las rondas de startups peruanas del radar.</p><div id="inversores"></div></article>
+    </div>
+  </section>
+
+  <section class="seccion" id="ultimo">
+    <h2>Lo último</h2>
+    <p class="intro">Primero los hechos (rondas, compras, premios y lanzamientos) y luego lo demás que se dice de las startups del radar. Cada noticia enlaza a su medio.</p>
+    <div class="pestanas chips" role="group" aria-label="Región de las noticias" id="tabs-ultimo"></div>
+    <div class="noticias" id="noticias"></div>
+  </section>
+
+  <section class="seccion" id="fuera">
+    <h2>Rondas fuera del radar</h2>
+    <p class="intro">Startups de Perú y Latinoamérica que levantaron dinero en 90 días y no están en el radar. Son candidatas a sumarse.</p>
+    <div class="noticias" id="lista-fuera"></div>
+  </section>
+
+  <section class="seccion" id="yc">
+    <h2>Latinoamérica en Y Combinator</h2>
+    <p class="intro" id="yc-intro"></p>
+    <div class="rejilla-3" id="yc-cajas"></div>
+  </section>
+
+  <section class="seccion" id="todas">
+    <h2>Todas las startups</h2>
+    <p class="intro">La misma información del radar en una tabla. Ordénala con los encabezados; abre la ficha con el nombre de cada startup.</p>
+    <div class="caja tabla-caja">
+      <table>
+        <caption class="sr">Startups del radar</caption>
+        <thead><tr id="cab-tabla"></tr></thead>
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion" id="metodo">
+    <h2>Cómo funciona</h2>
+    <div class="caja metodo" id="metodo-cuerpo">
+      <h3>De dónde salen los datos</h3>
+      <ul>
+        <li><b>Catálogo:</b> una lista revisada a mano de startups de Perú, Latinoamérica y referentes del mundo. Cada ronda lleva el enlace a la nota que la reporta; si un dato no tiene fuente, no está.</li>
+        <li><b>Noticias:</b> feeds de medios de startups y de negocios de Perú y la región, más búsquedas en Bing News por cada startup y por temas del ecosistema. Cada noticia enlaza a su medio. Se respeta el robots.txt de cada medio.</li>
+        <li><b>Y Combinator:</b> el directorio abierto de la aceleradora (yc-oss), una vez al día.</li>
+      </ul>
+      <h3>Qué se calcula</h3>
+      <ul>
+        <li><b>Impulso (0-100):</b> 40 % noticias de 30 días, 30 % aceleración (la última semana frente a las 4 anteriores; se activa con 5 semanas de medición) y 30 % dinero levantado en 12 meses según el catálogo. Cada parte se compara con las demás startups (percentiles).</li>
+        <li><b>Rondas:</b> una noticia es ronda si dice que una startup levantó, recaudó o cerró inversión. El monto se lee del titular; si viene en soles, reales, euros o libras se pasa a dólares con un cambio fijo y se marca «aprox.». Una misma ronda publicada por varios medios cuenta una vez.</li>
+        <li><b>Región:</b> la de la startup si está en el radar; si no, lo que dice la noticia («startup chilena», «peruana», una ciudad o una entidad).</li>
+        <li>La clasificación es local, con reglas de palabras: sin IA ni costo. Puede equivocarse; por eso cada dato enlaza a su fuente.</li>
+      </ul>
+      <h3>Límites</h3>
+      <ul>
+        <li>Muchas rondas en Perú no publican su monto: cuentan como ronda, pero no suman dinero.</li>
+        <li>Las pistas de huecos son eso, pistas: miran Y Combinator y las rondas en noticias, no todo el mercado.</li>
+        <li id="metodo-inicio"></li>
+      </ul>
+      <h3>Estado de las fuentes</h3>
+      <p id="metodo-fuentes"></p>
+      <p>Otros radares del mismo proyecto: <a href="https://juanpradomts-dev.github.io/radar-innovacion/">Radar de Innovación</a> (tendencias) y <a href="https://juanpradomts-dev.github.io/radar-eventos-lima/">Radar Lima</a> (eventos y convocatorias para emprendedores).</p>
+    </div>
+  </section>
+
+  <footer class="pie"><span>Proyecto estudiantil · Juan Prado</span><span id="pie-gen"></span></footer>
+</main>
+
+<noscript><p class="envoltura" style="padding:20px">Esta página necesita JavaScript para dibujar el radar.</p></noscript>
+<div class="globo" id="globo" role="tooltip"></div>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-tit">
+  <div class="ficha-cab">
+    <div><h2 id="ficha-tit"></h2><div class="chips" id="ficha-chips"></div></div>
+    <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar ficha"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="ficha-cuerpo" id="ficha-cuerpo"></div>
+</dialog>
+
+<script>
+"use strict";
+const D = /*__DATOS__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CAT = D.catalogo;
+const SEC = Object.keys(CAT.sectores);
+const ETAPAS = ["escala", "serie_a", "semilla", "presemilla"];
+const REG = {pe: "Perú", la: "Latinoamérica", mu: "Mundo"};
+const COLOR = {pe: "var(--r-pe)", la: "var(--r-la)", mu: "var(--r-mu)"};
+const POR_ID = Object.fromEntries(D.startups.map(s => [s.id, s]));
+const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- formatos ---------- */
+function usd(n, conv) {
+  if (!n) return "";
+  let t;
+  if (n >= 1e9) t = (n / 1e9).toLocaleString("es-PE", {maximumFractionDigits: 1}) + " mil millones";
+  else if (n >= 1e6) t = (n / 1e6).toLocaleString("es-PE", {maximumFractionDigits: n < 1e7 ? 1 : 0}) + " M";
+  else t = Math.round(n / 1e3).toLocaleString("es-PE") + " mil";
+  return (conv ? "aprox. " : "") + "US$ " + t;
+}
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","set","oct","nov","dic"];
+function fechaRel(iso) {
+  const d = new Date(iso), h = (Date.now() - d) / 36e5;
+  if (h < 1) return "hace minutos";
+  if (h < 24) return "hace " + Math.round(h) + " h";
+  if (h < 48) return "ayer";
+  if (h < 24 * 7) return "hace " + Math.round(h / 24) + " días";
+  return d.getDate() + " " + MESES[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+}
+function fechaMes(am) {
+  if (!am) return "";
+  const [a, m] = am.split("-");
+  return m ? MESES[+m - 1] + " " + a : a;
+}
+const pais = c => (CAT.paises || {})[c] || c;
+const tipoColor = t => `var(--t-${t || "otro"})`;
+
+/* ---------- estado de filtros ---------- */
+const F = {reg: "", carrera: "", sector: "", q: ""};
+function coincide(s, sinRegion = false) {
+  if (!sinRegion && F.reg && s.reg !== F.reg) return false;
+  if (F.carrera && !(s.carreras || []).includes(F.carrera)) return false;
+  if (F.sector && s.sector !== F.sector) return false;
+  if (F.q) {
+    const t = norm([s.nombre, s.que_hace, pais(s.pais), CAT.sectores[s.sector].nombre, ...(s.rondas || []).flatMap(r => r.inversionistas || [])].join(" "));
+    if (!t.includes(norm(F.q))) return false;
+  }
+  return true;
+}
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* ---------- barra y cifras ---------- */
+function cabecera() {
+  const g = new Date(D.generado), h = (Date.now() - g) / 36e5;
+  $("#luz").className = "luz" + (h > 30 ? " vieja" : h > 8 ? " tarde" : "");
+  $("#estado-txt").textContent = "Actualizado " + fechaRel(D.generado);
+  $("#pie-gen").textContent = "Datos del " + g.toLocaleString("es-PE", {dateStyle: "long", timeStyle: "short"});
+  const e = D.estado, pe = D.startups.filter(s => s.reg === "pe").length;
+  const cif = [
+    [D.startups.length, `startups en el radar, ${pe} peruanas`],
+    [e.noticias_7d, "noticias en 7 días"],
+    [e.rondas_90d, "rondas en Perú y Latinoamérica (90 días)"],
+    [(D.yc.peru || []).length, "startups peruanas en Y Combinator"],
+  ];
+  $("#cifras").innerHTML = cif.map(([n, t]) => `<div class="caja cifra"><b>${(n ?? 0).toLocaleString("es-PE")}</b><span>${esc(t)}</span></div>`).join("");
+}
+
+/* ---------- radar ---------- */
+const CX = 500, CY = 500, R = 410;
+const BANDAS = {presemilla: [0.09, 0.43], semilla: [0.43, 0.63], serie_a: [0.63, 0.80], escala: [0.80, 0.98]};
+const ANG = 360 / SEC.length;
+const pol = (r, a) => [CX + r * Math.sin(a * Math.PI / 180), CY - r * Math.cos(a * Math.PI / 180)];
+const tam = s => 7 + 10 * ((s.impulso ?? 30) / 100);
+const svgNS = "http://www.w3.org/2000/svg";
+
+function posiciones() {
+  // cada celda (sector, etapa) reparte sus puntos en ángulo; si son muchos, en dos filas
+  const pos = {}, etiqueta = new Set();
+  SEC.forEach((sec, i) => ETAPAS.forEach(et => {
+    const lst = D.startups.filter(s => s.sector === sec && s.etapa === et).sort((a, b) => (b.impulso ?? 0) - (a.impulso ?? 0));
+    const [r0, r1] = BANDAS[et], n = lst.length, filas = n > 3 ? 2 : 1, porFila = Math.ceil(n / filas);
+    lst.forEach((s, k) => {
+      const fila = filas === 1 ? 0 : k % 2, col = filas === 1 ? k : Math.floor(k / 2);
+      const nFila = filas === 1 ? n : (fila === 0 ? Math.ceil(n / 2) : Math.floor(n / 2));
+      const a = i * ANG + ANG * (0.12 + 0.76 * (col + 0.5) / Math.max(nFila, 1)) + (fila ? ANG * 0.04 : 0);
+      const rr = R * (filas === 1 ? (r0 + r1) / 2 : r0 + (r1 - r0) * (fila ? 0.7 : 0.3));
+      pos[s.id] = pol(rr, a);
+      // el nombre se escribe solo donde cabe: en celdas de hasta 2 puntos, o la de más impulso de la celda
+      if (n <= 2 || k === 0) etiqueta.add(s.id);
+    });
+  }));
+  return {pos, etiqueta};
+}
+
+function dibujarRadar() {
+  const svg = $("#radar-svg");
+  const g = document.createElementNS(svgNS, "g");
+  let h = "";
+  // fondo por anillos (más claro hacia afuera)
+  // de afuera hacia adentro, para que cada círculo quede encima del anterior; más claro hacia afuera
+  const tonos = {escala: "#F6F9FD", serie_a: "#EEF3FB", semilla: "#E6EDF9", presemilla: "#DCE6F7"};
+  ["escala", "serie_a", "semilla", "presemilla"].forEach(et => { h += `<circle cx="${CX}" cy="${CY}" r="${R * BANDAS[et][1]}" fill="${tonos[et]}" stroke="#C9D5EA" stroke-width="1.2"/>`; });
+  h += `<circle cx="${CX}" cy="${CY}" r="${R * 0.10}" fill="#fff" stroke="#C9D5EA"/>`;
+  SEC.forEach((sec, i) => {
+    const [x0, y0] = pol(R * 0.10, i * ANG), [x1, y1] = pol(R * 1.0, i * ANG);
+    h += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#fff" stroke-width="4"/>`;
+    const am = i * ANG + ANG / 2, [lx, ly] = pol(R * 1.075, am);
+    const anchor = Math.abs(lx - CX) < 30 ? "middle" : lx > CX ? "start" : "end";
+    h += `<text class="sector-lbl" data-sector="${sec}" x="${lx}" y="${ly + 7}" text-anchor="${anchor}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(CAT.sectores[sec].corto || CAT.sectores[sec].nombre)}, filtrar por este sector">${esc(CAT.sectores[sec].corto || CAT.sectores[sec].nombre)}</text>`;
+  });
+  g.innerHTML = h;
+  svg.appendChild(g);
+  const {pos, etiqueta} = posiciones();
+  const gp = document.createElementNS(svgNS, "g");
+  gp.innerHTML = D.startups.map(s => {
+    const [x, y] = pos[s.id] || [CX, CY], r = tam(s);
+    const mostrarNombre = etiqueta.has(s.id) && (s.reg === "pe" || (s.impulso ?? 0) >= 80);
+    return `<g class="punto" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.nombre)}, ${esc(pais(s.pais))}, ${esc(CAT.sectores[s.sector].nombre)}, ${esc(CAT.etapas[s.etapa].nombre)}, impulso ${s.impulso ?? "sin datos"}">
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${COLOR[s.reg]}"/>
+      ${mostrarNombre ? `<text x="${x.toFixed(1)}" y="${(y + r + 14).toFixed(1)}" text-anchor="middle">${esc(s.nombre)}</text>` : ""}</g>`;
+  }).join("");
+  svg.appendChild(gp);
+  svg.addEventListener("click", e => {
+    const p = e.target.closest(".punto"); if (p) return abrirFicha(p.dataset.id);
+    const l = e.target.closest(".sector-lbl"); if (l) { F.sector = F.sector === l.dataset.sector ? "" : l.dataset.sector; aplicar(); }
+  });
+  svg.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const p = e.target.closest(".punto"), l = e.target.closest(".sector-lbl");
+    if (p || l) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", {bubbles: true})); }
+  });
+  const globo = $("#globo");
+  svg.addEventListener("pointerover", e => {
+    const p = e.target.closest(".punto"); if (!p || e.pointerType === "touch") return;
+    const s = POR_ID[p.dataset.id];
+    globo.innerHTML = `<b>${esc(s.nombre)}</b>${esc(s.que_hace)}<br><span>${esc(pais(s.pais))} · ${esc(CAT.etapas[s.etapa].nombre)} · impulso ${s.impulso ?? "—"}</span>`;
+    globo.classList.add("ver");
+  });
+  svg.addEventListener("pointermove", e => {
+    if (!globo.classList.contains("ver")) return;
+    const w = globo.offsetWidth, x = Math.min(e.clientX + 16, innerWidth - w - 10);
+    globo.style.left = x + "px"; globo.style.top = (e.clientY + 18) + "px";
+  });
+  svg.addEventListener("pointerout", e => { if (e.target.closest(".punto")) globo.classList.remove("ver"); });
+}
+
+/* ---------- filtros ---------- */
+function controles() {
+  const cuenta = r => D.startups.filter(s => !r || s.reg === r).length;
+  $("#f-region").innerHTML = [["", "Todas"], ["pe", "Perú"], ["la", "Latinoamérica"], ["mu", "Mundo"]].map(([v, t]) =>
+    `<button type="button" class="chip ${v ? "r-" + v : ""}" data-reg="${v}" aria-pressed="${F.reg === v}">${v ? `<span class="bola ${v}"></span>` : ""}${t}<span class="n">${cuenta(v)}</span></button>`).join("");
+  $("#f-region").onclick = e => { const b = e.target.closest("[data-reg]"); if (b) { F.reg = b.dataset.reg; aplicar(); } };
+  const sel = $("#f-carrera");
+  Object.entries(CAT.carreras).forEach(([k, v]) => sel.insertAdjacentHTML("beforeend", `<option value="${k}">${esc(v)}</option>`));
+  sel.onchange = () => { F.carrera = sel.value; aplicar(); };
+  let t; $("#f-buscar").oninput = e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value.trim(); aplicar(); }, 160); };
+  $("#limpiar").onclick = () => { F.reg = F.carrera = F.sector = F.q = ""; sel.value = ""; $("#f-buscar").value = ""; aplicar(); };
+}
+
+function aplicar() {
+  const vis = D.startups.filter(coincide);
+  const ids = new Set(vis.map(s => s.id));
+  document.querySelectorAll(".punto").forEach(p => {
+    const off = !ids.has(p.dataset.id);
+    p.classList.toggle("apagado", off);
+    p.setAttribute("tabindex", off ? "-1" : "0");
+    if (off) p.setAttribute("aria-hidden", "true"); else p.removeAttribute("aria-hidden");
+  });
+  // los números de las regiones cuentan con los demás filtros puestos (carrera, sector, búsqueda)
+  const sinRegion = D.startups.filter(s => coincide(s, true));
+  document.querySelectorAll("#f-region .chip").forEach(b => {
+    const r = b.dataset.reg;
+    b.querySelector(".n").textContent = sinRegion.filter(s => !r || s.reg === r).length;
+  });
+  document.querySelectorAll(".sector-lbl").forEach(l => l.setAttribute("aria-pressed", l.dataset.sector === F.sector));
+  document.querySelectorAll("#f-region .chip").forEach(b => b.setAttribute("aria-pressed", F.reg === b.dataset.reg));
+  document.querySelectorAll(".sector-lbl").forEach(l => l.classList.toggle("activo", l.dataset.sector === F.sector));
+  const activos = [F.reg && REG[F.reg], F.carrera && CAT.carreras[F.carrera], F.sector && CAT.sectores[F.sector].nombre, F.q && `«${F.q}»`].filter(Boolean);
+  $("#resumen-filtro").textContent = activos.length ? `Mostrando ${vis.length} de ${D.startups.length} · ${activos.join(" · ")}` : `${D.startups.length} startups en ${SEC.length} sectores`;
+  $("#limpiar").classList.toggle("oculto", !activos.length);
+  moviendo(vis);
+  tabla(vis);
+}
+
+function moviendo(vis) {
+  const orden = lst => lst.filter(s => s.impulso != null).sort((a, b) => b.impulso - a.impulso || b.n30 - a.n30);
+  // sin filtro de región, primero lo cercano: 3 de Perú, 2 de Latinoamérica y 2 del mundo
+  const top = F.reg ? orden(vis).slice(0, 7)
+    : [["pe", 3], ["la", 2], ["mu", 2]].flatMap(([r, k]) => orden(vis.filter(s => s.reg === r)).slice(0, k));
+  $("#mov-sub").textContent = F.reg ? "Las de más impulso con los filtros actuales." : "Las de más impulso de cada región, primero Perú. El impulso compara cada startup con las de su región.";
+  $("#lista-mov").innerHTML = top.length ? top.map(s => `<li><button type="button" data-id="${s.id}"><span class="bola ${s.reg}"></span>
+    <span class="nom">${esc(s.nombre)}<span class="det">${esc(CAT.sectores[s.sector].corto || CAT.sectores[s.sector].nombre)} · ${esc(pais(s.pais))}${s.n30 ? ` · ${s.n30} ${s.n30 === 1 ? "noticia" : "noticias"} en 30 días` : ""}</span></span>
+    <span class="medidor"><span class="sr">impulso </span>${s.impulso}</span></button></li>`).join("") : `<li class="vacio">Ninguna startup con estos filtros.</li>`;
+}
+$("#lista-mov").onclick = e => { const b = e.target.closest("[data-id]"); if (b) abrirFicha(b.dataset.id); };
+
+/* ---------- para decidir ---------- */
+function dinero() {
+  const d = D.dinero, filas = SEC.map(k => ({k, pe: (d.sectores[k] || {}).pe || [0, 0], la: (d.sectores[k] || {}).la || [0, 0]}));
+  const max = Math.max(1, ...filas.map(f => Math.max(f.pe[0], f.la[0])));
+  const total = filas.reduce((a, f) => a + f.pe[0] + f.la[0], 0);
+  filas.sort((a, b) => (b.pe[0] + b.la[0]) - (a.pe[0] + a.la[0]));
+  let h = `<div class="barras">` + filas.map(f => `<div class="fila-barra"><span class="eti">${esc(CAT.sectores[f.k].corto || CAT.sectores[f.k].nombre)}</span>
+    <div class="pista-barra">
+      <div class="barra-h pe" title="Perú"><i style="width:${100 * f.pe[0] / max}%"></i></div>
+      <div class="barra-h la" title="Latinoamérica"><i style="width:${100 * f.la[0] / max}%"></i></div>
+      <span class="num-barra">Perú ${f.pe[0]}${f.pe[1] ? " (" + usd(f.pe[1]) + ")" : ""} · Latinoamérica ${f.la[0]}${f.la[1] ? " (" + usd(f.la[1]) + ")" : ""}</span>
+    </div></div>`).join("") + `</div>`;
+  h += `<p class="nota"><span class="bola pe"></span> Perú &nbsp; <span class="bola la"></span> resto de Latinoamérica. El dinero suma solo los montos publicados.</p>`;
+  const sin = d.sin_sector.pe + d.sin_sector.la;
+  if (sin) h += `<p class="nota">${sin} rondas más no dicen su sector.</p>`;
+  if (total < 8) h += `<p class="nota alerta">Aún hay pocas rondas medidas: el radar empezó a medir el ${esc(fechaLarga(D.estado.inicio))} y junta más cada 3 horas.</p>`;
+  $("#dinero").innerHTML = h;
+}
+function fechaLarga(iso) { if (!iso) return "—"; const d = new Date(iso + "T12:00:00"); return d.getDate() + " de " + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"][d.getMonth()] + " de " + d.getFullYear(); }
+
+function huecos() {
+  const hz = D.huecos, regla = hz._regla || {};
+  const lst = SEC.map(k => ({k, peso_latam: 0, peru: 0, hueco: false, ...(hz[k] || {})})).sort((a, b) => (b.hueco - a.hueco) || (b.peso_latam - a.peso_latam));
+  const si = lst.filter(x => x.hueco), resto = lst.filter(x => !x.hueco).slice(0, Math.max(0, 4 - si.length));
+  let h = [...si, ...resto].map(x => `<div class="hueco ${x.hueco ? "si" : ""}"><b>${esc(CAT.sectores[x.k].nombre)}</b>${x.hueco ? " · pista de hueco" : ""}
+    <p>${(x.peso_latam ?? 0).toLocaleString("es-PE")} % del peso en Latinoamérica · ${x.peru} ${x.peru === 1 ? "startup peruana conocida" : "startups peruanas conocidas"}</p></div>`).join("");
+  if (!si.length) h = `<p class="nota">Hoy ningún sector cumple la regla. Estos son los que más se mueven en Latinoamérica:</p>` + h;
+  h += `<details class="regla"><summary>¿Cómo se decide?</summary>
+    <p>Peso en Latinoamérica = % del sector entre las ${D.yc.latam_activas || 0} startups latinoamericanas activas de Y Combinator${regla.usa_rondas ? ", promediado con su % entre las rondas de la región en 180 días" : ""}.</p>
+    <p>Startups peruanas conocidas = las del radar, las de Y Combinator y las que aparecen en rondas, sin repetir.</p>
+    <p>Es pista de hueco si el sector está entre los 4 de más peso, ese peso es de 5 % o más y tiene ${regla.mediana_peru ?? "—"} startups peruanas conocidas o menos (la mediana de los 8 sectores).</p></details>`;
+  $("#huecos").innerHTML = h;
+}
+
+function inversores() {
+  const lst = D.inversionistas || [];
+  let h = lst.length ? `<ul class="lista-simple">` + lst.slice(0, 8).map(i => `<li><b>${esc(i.nombre)}</b><span class="det">${i.n} ${i.n === 1 ? "startup" : "startups"}: ${esc(i.startups.join(", "))}</span></li>`).join("") + `</ul>`
+    : `<p class="vacio">Sin inversionistas registrados en las rondas del radar.</p>`;
+  if ((D.fondos || []).length) {
+    h += `<h4 style="margin:16px 0 8px;font-size:15px">Fondos nuevos en la región</h4><ul class="lista-simple">` + D.fondos.slice(0, 4).map(f =>
+      `<li><a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.t)}</a><span class="det">${esc(f.f)} · ${fechaRel(f.d)}${f.usd ? " · " + usd(f.usd) : ""}</span></li>`).join("") + `</ul>`;
+  }
+  h += `<p class="nota">Según las rondas con fuente del catálogo (últimos 4 años).</p>`;
+  $("#inversores").innerHTML = h;
+}
+
+/* ---------- noticias ---------- */
+let tabUltimo = "pe";
+function noticiaHTML(n) {
+  const sts = (n.st || []).filter(id => POR_ID[id]).map(id => `<button type="button" class="st-chip" data-id="${id}">${esc(POR_ID[id].nombre)}</button>`).join("");
+  return `<article class="caja noticia">
+    <div class="meta"><span class="etq" style="--c:${tipoColor(n.tipo)}">${esc(CAT.tipos[n.tipo] || "Noticia")}</span>${n.usd ? `<span class="monto">${usd(n.usd, n.conv)}</span>` : ""}${n.nom ? `<span>${esc(n.nom)}</span>` : ""}</div>
+    <h3><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a></h3>
+    <div class="meta"><span>${esc(n.f)}${n.n > 1 ? ` y ${n.n - 1} medio${n.n > 2 ? "s" : ""} más` : ""}</span><span>${fechaRel(n.d)}</span>${sts}</div></article>`;
+}
+function ultimo() {
+  const cuenta = r => D.ultimas.filter(n => n.reg === r).length;
+  if (!cuenta(tabUltimo)) tabUltimo = ["pe", "la", "mu"].find(cuenta) || "pe";
+  $("#tabs-ultimo").innerHTML = ["pe", "la", "mu"].map(r => `<button type="button" class="chip ${r === "pe" ? "r-pe" : ""}" data-tab="${r}" aria-pressed="${tabUltimo === r}"><span class="bola ${r}"></span>${REG[r]}<span class="n">${cuenta(r)}</span></button>`).join("");
+  // primero los hechos (rondas, compras, premios…), luego las demás noticias; cada grupo del más nuevo al más viejo
+  const hecho = n => n.tipo && n.tipo !== "otro";
+  const lst = D.ultimas.filter(n => n.reg === tabUltimo).sort((a, b) => (hecho(b) - hecho(a)) || (b.d > a.d ? 1 : -1)).slice(0, 24);
+  $("#noticias").innerHTML = lst.length ? lst.map(noticiaHTML).join("") : `<p class="vacio">Todavía no hay noticias de esta región.</p>`;
+}
+$("#tabs-ultimo").onclick = e => { const b = e.target.closest("[data-tab]"); if (b) { tabUltimo = b.dataset.tab; ultimo(); $(`#tabs-ultimo [data-tab="${tabUltimo}"]`).focus(); } };
+document.addEventListener("click", e => { const b = e.target.closest(".st-chip"); if (b) abrirFicha(b.dataset.id); });
+
+function fuera() {
+  const lst = D.fuera || [];
+  $("#lista-fuera").innerHTML = lst.length ? lst.map(n => noticiaHTML({...n, tipo: "ronda"})).join("")
+    : `<p class="vacio">Sin rondas nuevas fuera del radar en los últimos 90 días.</p>`;
+}
+
+/* ---------- Y Combinator ---------- */
+function yc() {
+  const y = D.yc || {};
+  if (!y.latam_total) { $("#yc").classList.add("oculto"); return; }
+  $("#yc-intro").textContent = `${y.latam_total} startups latinoamericanas han pasado por Y Combinator, la aceleradora más conocida del mundo; ${y.latam_activas} siguen activas, fueron compradas o cotizan. ${(y.peru || []).length} son peruanas.`;
+  const pe = (y.peru || []).map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.nombre)}</b></a><span class="det">${esc(c.lote || "")} · ${c.estado === "Active" ? "activa" : c.estado === "Acquired" ? "comprada" : c.estado === "Inactive" ? "inactiva" : esc(c.estado)} · ${esc(c.que_hace)}</span></li>`).join("");
+  const ps = Object.entries(y.por_sector || {}).sort((a, b) => b[1] - a[1]);
+  const mx = Math.max(1, ...ps.map(p => p[1]));
+  const bars = ps.map(([k, n]) => `<div class="fila-barra"><span class="eti">${esc((CAT.sectores[k] || {}).corto || k)}</span><div class="pista-barra"><div class="barra-h la"><i style="width:${100 * n / mx}%"></i></div><span class="num-barra">${n}</span></div></div>`).join("");
+  const rec = (y.recientes || []).slice(0, 8).map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.nombre)}</b></a><span class="det">${esc((c.pais || [])[0] || "")} · ${esc(c.lote || "")} · ${esc(c.que_hace)}</span></li>`).join("");
+  $("#yc-cajas").innerHTML = `<article class="caja tarjeta"><h3>Las peruanas</h3><ul class="lista-simple">${pe || "<li>Ninguna</li>"}</ul></article>
+    <article class="caja tarjeta"><h3>Por sector (activas)</h3><div class="barras">${bars}</div></article>
+    <article class="caja tarjeta"><h3>Las más recientes de la región</h3><ul class="lista-simple">${rec}</ul></article>`;
+}
+
+/* ---------- tabla ---------- */
+const COLS = [
+  ["nombre", "Startup", s => s.nombre],
+  ["pais", "País", s => pais(s.pais)],
+  ["sector", "Sector", s => CAT.sectores[s.sector].nombre],
+  ["etapa", "Etapa", s => ETAPAS.indexOf(s.etapa)],
+  ["impulso", "Impulso", s => s.impulso ?? -1, true],
+  ["n30", "Noticias 30 días", s => s.n30, true],
+  ["usd12", "Dinero 12 meses", s => s.usd12 + (s.rondas12 ? 1 : 0), true],
+];
+let orden = {col: "impulso", desc: true};
+function tabla(vis) {
+  $("#cab-tabla").innerHTML = COLS.map(([k, t, , num]) => `<th scope="col" class="${num ? "num" : ""}" ${orden.col === k ? `aria-sort="${orden.desc ? "descending" : "ascending"}"` : ""}><button type="button" data-col="${k}">${t}${orden.col === k ? (orden.desc ? " ↓" : " ↑") : ""}</button></th>`).join("");
+  const f = COLS.find(c => c[0] === orden.col)[2];
+  const lst = [...vis].sort((a, b) => { const x = f(a), y = f(b); const c = typeof x === "string" ? x.localeCompare(y, "es") : x - y; return orden.desc ? -c : c; });
+  $("#cuerpo-tabla").innerHTML = lst.map(s => `<tr data-id="${s.id}"><td><span class="bola ${s.reg}"></span> <button type="button" class="nom btn-fila" data-id="${s.id}">${esc(s.nombre)}</button></td><td>${esc(pais(s.pais))}</td>
+    <td>${esc(CAT.sectores[s.sector].nombre)}</td><td>${esc(CAT.etapas[s.etapa].nombre)}</td><td class="num">${s.impulso ?? "—"}</td><td class="num">${s.n30}</td>
+    <td class="num">${s.usd12 ? usd(s.usd12) : s.rondas12 ? "no revelado" : "—"}</td></tr>`).join("");
+}
+$("#cab-tabla").onclick = e => { const b = e.target.closest("[data-col]"); if (!b) return; orden = {col: b.dataset.col, desc: orden.col === b.dataset.col ? !orden.desc : ["impulso", "n30", "usd12"].includes(b.dataset.col)}; aplicar(); $(`#cab-tabla [data-col="${orden.col}"]`).focus(); };
+$("#cuerpo-tabla").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) abrirFicha(tr.dataset.id); };
+
+
+/* ---------- ficha ---------- */
+const dlg = $("#ficha");
+let volverA = null;
+function abrirFicha(id) {
+  const s = POR_ID[id]; if (!s) return;
+  volverA = document.activeElement;
+  $("#ficha-tit").textContent = s.nombre;
+  const estado = s.estado === "adquirida" ? "Comprada por otra empresa" : null;
+  $("#ficha-chips").innerHTML = [pais(s.pais), CAT.sectores[s.sector].nombre, CAT.etapas[s.etapa].nombre, s.anio && "Fundada en " + s.anio, estado].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("");
+  const c = s.componentes || {};
+  // la barra es la posición frente a las startups de su región; el texto, el dato real
+  const dato = {
+    noticias: `${s.n30} ${s.n30 === 1 ? "noticia" : "noticias"} en 30 días`,
+    aceleracion: c.aceleracion == null ? "se mide desde la semana 5" : `${s.n7} en los últimos 7 días`,
+    dinero: s.usd12 ? usd(s.usd12) + " en 12 meses" : s.rondas12 ? "ronda sin monto publicado" : "sin rondas en 12 meses",
+  };
+  const comp = [["noticias", "Noticias"], ["aceleracion", "Aceleración"], ["dinero", "Dinero"]].map(([k, t]) =>
+    `<div class="fila-barra"><span class="eti">${t}</span><div class="pista-barra"><div class="barra-h"><i style="width:${c[k] ?? 0}%"></i></div><span class="num-barra">${esc(dato[k])}</span></div></div>`).join("");
+  const rondas = (s.rondas || []).map(r => `<li><div class="linea1"><b>${esc(r.tipo || "Ronda")}</b><span>${esc(fechaMes(r.fecha))}</span><span class="monto">${r.monto_usd ? usd(r.monto_usd) : "monto no revelado"}</span>${r.monto_original ? `<span class="det">(${esc(r.monto_original)})</span>` : ""}</div>
+    ${(r.inversionistas || []).length ? `<div class="inv">Con ${esc(r.inversionistas.join(", "))}</div>` : ""}<a class="fuente" href="${esc(r.fuente)}" target="_blank" rel="noopener">Fuente ↗</a></li>`).join("");
+  const hitos = (s.hitos || []).map(h => `<li><div class="linea1"><b>${esc(h.texto)}</b><span>${esc(fechaMes(h.fecha))}</span></div>${h.fuente ? `<a class="fuente" href="${esc(h.fuente)}" target="_blank" rel="noopener">Fuente ↗</a>` : ""}</li>`).join("");
+  const nots = (s.noticias || []).map(n => `<li><a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a> <span class="det">· ${esc(n.f)} · ${fechaRel(n.d)}</span></li>`).join("");
+  const carreras = (s.carreras || []).map(k => CAT.carreras[k]).filter(Boolean);
+  $("#ficha-cuerpo").innerHTML = `
+    <p class="que">${esc(s.que_hace)}</p>
+    <div class="impulso-fila"><div class="impulso-num">${s.impulso ?? "—"}<small>impulso de 100, frente a las de ${REG[s.reg] === "Mundo" ? "todo el mundo" : REG[s.reg]}</small></div><div class="comp">${comp}</div></div>
+    <div><h3>Rondas</h3>${rondas ? `<ul class="rondas">${rondas}</ul>` : `<p class="nota">Sin rondas publicadas con fuente.</p>`}</div>
+    ${hitos ? `<div><h3>Hitos</h3><ul class="rondas">${hitos}</ul></div>` : ""}
+    <div><h3>Noticias recientes</h3>${nots ? `<ul class="mini-not">${nots}</ul>` : `<p class="nota">Sin noticias en los últimos días. El radar las busca cada 3 horas.</p>`}</div>
+    ${carreras.length ? `<div><h3>Carreras afines</h3><p style="margin:0">${esc(carreras.join(" · "))}</p></div>` : ""}
+    <p class="nota">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Sitio web ↗</a> · ` : ""}${s.fuente_ficha ? `<a href="${esc(s.fuente_ficha)}" target="_blank" rel="noopener">Fuente de la descripción ↗</a>` : ""}</p>`;
+  $("#globo").classList.remove("ver");
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  history.replaceState(null, "", "#s=" + id);
+}
+function cerrarFicha() { if (dlg.open) dlg.close(); }
+dlg.addEventListener("close", () => { history.replaceState(null, "", location.pathname + location.search); if (volverA && volverA.focus) volverA.focus(); });
+$("#cerrar").onclick = cerrarFicha;
+dlg.addEventListener("click", e => { if (e.target === dlg) cerrarFicha(); });
+
+/* ---------- metodología ---------- */
+function metodo() {
+  const e = D.estado;
+  $("#metodo-inicio").textContent = `El radar mide desde el ${fechaLarga(e.inicio)}: la aceleración se activa con 5 semanas de datos. Catálogo revisado el ${fechaLarga(CAT.revisado)}.`;
+  $("#metodo-fuentes").textContent = `${e.fuentes_ok} de ${e.fuentes_total} feeds respondieron en la última corrida.` + (e.caidas.length ? ` Con problemas: ${e.caidas.join(", ")}. Mientras tanto se conservan sus datos anteriores.` : " Todas las fuentes funcionan.");
+}
+
+/* ---------- arranque ---------- */
+cabecera(); dibujarRadar(); controles(); aplicar(); dinero(); huecos(); inversores(); ultimo(); fuera(); yc(); metodo();
+const m = location.hash.match(/^#s=([\w-]+)/);
+if (m && POR_ID[m[1]]) abrirFicha(m[1]);
+</script>
+</body>
+</html>

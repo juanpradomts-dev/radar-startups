@@ -42,8 +42,9 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
 **Qué se comprobó**
 
 - 29 pruebas nuevas, 58 en total, en Python 3.12 (el de GitHub), 3.13 y 3.14. Además se rompió el código a propósito de 24 maneras y las pruebas detectaron las 24.
-- Corrida real completa en una copia aparte, con los datos del robot del 22-dic: 195 s, con el paso nuevo en su tope de 60 s porque revisó todo lo guardado (el límite en GitHub es de 25 min). Las dos notas falsas salieron de los datos y de la página.
+- Corrida real completa en una copia aparte, con los datos del robot del 22-dic: 195 s, con el paso nuevo en su tope de 60 s porque revisó todo lo guardado (el límite en GitHub es de 25 min). Las dos notas falsas salieron de los datos. En la página solo se veía la de Kavak: muestra las 8 mejores noticias de cada startup, y la de 2023 ya no estaba entre ellas.
 - Con 20 notas nuevas, que es lo normal, el paso tarda unos 8 s.
+- Primera corrida en GitHub (22-dic, 17:09 en Lima): 163 s. De 340 notas revisadas, 252 (74 %) quedaron con fecha comprobada, igual que desde esta PC, y las dos falsas salieron. Ninguna fuente se omitió por `robots.txt`.
 - Tras dos pasadas quedaron revisadas 338 notas de Bing: 250 (74 %) con fecha comprobada y 88 sin comprobar.
 
 **Límites**
@@ -51,7 +52,7 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
 - MSN no dice la fecha y otros medios bloquean a los robots: esas notas siguen «sin comprobar».
 - La página aún no muestra esa marca; solo está en los datos.
 - Bing rotula su hora como GMT, pero es la del Pacífico de EE. UU.: va 8 h atrasada (7 h en su horario de verano). Las notas comprobadas ya no arrastran ese atraso; las «sin comprobar», sí.
-- Desde GitHub puede haber más bloqueos que desde esta PC. Cada corrida lo dice en su registro: la línea «fechas: …» y las fuentes omitidas por `robots.txt`. Desde esta PC, los de las 17 fuentes actuales responden bien.
+- Si un medio empieza a bloquear al robot, se ve en el registro de la corrida: la línea «fechas: …» y las fuentes omitidas por `robots.txt`.
 - El lector de `robots.txt` de Python 3.12 no entiende comodines (`*` en medio de una regla). En 301 direcciones reales decidió lo mismo que la norma.
 
 **Para quien retome**
@@ -76,6 +77,7 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
   - Mattilda y Solvento: su ronda es deuda, no capital.
 - Rondas recientes que los investigadores vieron en búsquedas pero no abrieron, así que no entraron: Plata, Zipline (US$1.500 M, nov-2026), OpenAI y Databricks. El radar ya las detecta en noticias.
 - Startups peruanas conocidas que no entraron por falta de fuente: Tumi Robotics, Fitia, Kashin y Keynua (las tres últimas están en Y Combinator). Pueden sumarse con fuente.
-- Feeds caídos en el robot al 22-dic: Andina (404; su última lectura buena fue el 11-dic) y Semana Económica (403 desde el 20-dic, aunque desde esta PC responde).
+- La publicación falla a veces por GitHub: 8 de 49 corridas hasta el 22-dic. En 7 de ellas, el paso `deploy-pages` no encontró el paquete que se acababa de subir. Los datos se guardan igual y la página se pone al día en la corrida siguiente. Arreglo posible: reintentar ese paso en `.github/workflows/actualizar.yml`.
+- Feeds caídos en el robot al 22-dic: Andina (404; su última lectura buena fue el 11-dic) y Semana Económica (403 desde el 20-dic, aunque desde esta PC responde). LAVCA dio 403 en las dos últimas corridas de ese día.
 - Ruido conocido y aceptado: notas de entradas de Joinnus (mencionan a la startup, pero no hablan de ella) y algunas rondas de otro país marcadas como de Perú cuando la nota habla de su llegada a Perú.
 - La aceleración se activa sola desde el 7-ene-2027, cuando haya 35 días de medición.

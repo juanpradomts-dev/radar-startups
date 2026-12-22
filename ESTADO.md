@@ -1,9 +1,10 @@
 # Radar de Startups: estado
 
-Punto de entrada para retomar. Actualizado: 2026-12-03, America/Lima.
+Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
 
 ## Estado
 
+- **Corregido y subido a GitHub (22-dic-2026, con el sí de JP):** fechas falsas de Bing y permiso mal dado cuando falla `robots.txt`. 58 de 58 pruebas. Detalle en «Cambio del 22-dic-2026».
 - **Hecho y verificado (3-dic-2026):** código completo, 29 de 29 pruebas, corrida real con red: 19 feeds (18 o 19 responden), unas 230 noticias nuevas, ~45 rondas, Y Combinator leído. La página se revisó en el navegador (escritorio y 375 px, sin errores de consola) y pasó una revisión independiente de UX y accesibilidad; se aplicaron sus 8 hallazgos importantes.
 - **PUBLICADO (3-dic-2026, 19:27 Lima):** JP corrió `SUBIR_A_GITHUB.bat`. Repo público https://github.com/juanpradomts-dev/radar-startups y página https://juanpradomts-dev.github.io/radar-startups/ (Pages por Actions). Las 2 primeras ejecuciones terminaron bien; la página en línea mostró 67 startups, 95 noticias en 7 días y 19 rondas en 90 días.
 - Desde GitHub, Semana Económica no respondió (18 de 19 feeds). Si sigue así, revisar si bloquea las IP de GitHub.
@@ -14,6 +15,50 @@ Punto de entrada para retomar. Actualizado: 2026-12-03, America/Lima.
 1. `python -m unittest -v test_radar`
 2. `python radar.py --abrir` (o `--sin-red` para solo regenerar la página).
 3. Cambios de código: commit y `git push`; el robot vuelve a publicar solo.
+
+## Cambio del 22-dic-2026: fechas y permisos
+
+**Qué fallaba**
+
+1. Bing a veces entrega una fecha falsa. Una nota de Anime News Network sobre Duolingo es del 18-may-2023 y figuraba como del 17-nov-2026. No era la única: otra sobre Kavak, del 18-feb-2026, figuraba como del 8-nov-2026.
+2. Si el `robots.txt` de un medio respondía con un error 5xx o no respondía, el radar leía igual. La norma RFC 9309 pide no leer.
+
+**Cómo funciona ahora**
+
+- La fecha de cada nota de Bing sale de su propio artículo. El campo `fuente_fecha`, en `datos/senales.json` y `site/datos.json`, dice de dónde se tomó:
+
+  | `fuente_fecha` | Qué significa |
+  |---|---|
+  | `articulo` | la declara la página (`datePublished` o `article:published_time`) |
+  | `direccion` | la página no la dice, pero su dirección sí (`/2026/12/10/`) |
+  | `sin comprobar` | no se pudo saber: queda la fecha de Bing |
+
+  Las notas de los feeds no llevan el campo: su fecha la pone el propio medio.
+- Si el artículo dice una fecha más de 2 días posterior a la de Bing, no se usa: el medio volvió a fechar una nota que ya existía (pasó con latamfintech.co).
+- Cada nota se revisa una sola vez. También las que ya estaban guardadas, así que los datos del robot se corrigen solos en las primeras corridas. Si una nota resulta tener más de 100 días, sale, y deja de contar en el impulso.
+- Para leer un artículo: primero su `robots.txt`, una petición a la vez por dominio, 1 s de pausa entre dos y 60 s como máximo para todo el paso. Lo que no alcanza queda para la corrida siguiente.
+- `robots.txt`: con un 4xx se puede leer; con un 5xx o sin respuesta, no. El registro dice la causa real en vez de «no lo permite».
+
+**Qué se comprobó**
+
+- 29 pruebas nuevas, 58 en total, en Python 3.12 (el de GitHub), 3.13 y 3.14. Además se rompió el código a propósito de 24 maneras y las pruebas detectaron las 24.
+- Corrida real completa en una copia aparte, con los datos del robot del 22-dic: 195 s, con el paso nuevo en su tope de 60 s porque revisó todo lo guardado (el límite en GitHub es de 25 min). Las dos notas falsas salieron de los datos y de la página.
+- Con 20 notas nuevas, que es lo normal, el paso tarda unos 8 s.
+- Tras dos pasadas quedaron revisadas 338 notas de Bing: 250 (74 %) con fecha comprobada y 88 sin comprobar.
+
+**Límites**
+
+- MSN no dice la fecha y otros medios bloquean a los robots: esas notas siguen «sin comprobar».
+- La página aún no muestra esa marca; solo está en los datos.
+- Bing rotula su hora como GMT, pero es la del Pacífico de EE. UU.: va 8 h atrasada (7 h en su horario de verano). Las notas comprobadas ya no arrastran ese atraso; las «sin comprobar», sí.
+- Desde GitHub puede haber más bloqueos que desde esta PC. Cada corrida lo dice en su registro: la línea «fechas: …» y las fuentes omitidas por `robots.txt`. Desde esta PC, los de las 17 fuentes actuales responden bien.
+- El lector de `robots.txt` de Python 3.12 no entiende comodines (`*` en medio de una regla). En 301 direcciones reales decidió lo mismo que la norma.
+
+**Para quien retome**
+
+- `plantilla.html` tiene en la PC de JP un cambio sin guardar de otra sesión, del 4-dic (buscador arriba, filtro por sector y «Guardados»). No se subió: JP lo decide aparte.
+- Mientras siga así, `git pull --rebase` se niega. Usa `git pull --ff-only` antes de guardar lo tuyo.
+- No edites `datos/` a mano: la escribe el robot.
 
 ## Reglas del proyecto
 
@@ -31,5 +76,6 @@ Punto de entrada para retomar. Actualizado: 2026-12-03, America/Lima.
   - Mattilda y Solvento: su ronda es deuda, no capital.
 - Rondas recientes que los investigadores vieron en búsquedas pero no abrieron, así que no entraron: Plata, Zipline (US$1.500 M, nov-2026), OpenAI y Databricks. El radar ya las detecta en noticias.
 - Startups peruanas conocidas que no entraron por falta de fuente: Tumi Robotics, Fitia, Kashin y Keynua (las tres últimas están en Y Combinator). Pueden sumarse con fuente.
+- Feeds caídos en el robot al 22-dic: Andina (404; su última lectura buena fue el 11-dic) y Semana Económica (403 desde el 20-dic, aunque desde esta PC responde).
 - Ruido conocido y aceptado: notas de entradas de Joinnus (mencionan a la startup, pero no hablan de ella) y algunas rondas de otro país marcadas como de Perú cuando la nota habla de su llegada a Perú.
 - La aceleración se activa sola desde el 7-ene-2027, cuando haya 35 días de medición.

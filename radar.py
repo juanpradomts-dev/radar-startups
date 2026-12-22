@@ -22,6 +22,7 @@ import shutil
 import sys
 import time
 import webbrowser
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -81,8 +82,8 @@ def cargar_catalogo() -> dict:
 def recolectar_rss(feeds: list[dict], estado_fuentes: dict) -> list[dict]:
     def uno(feed):
         try:
-            if not F.permitido(feed["url"]):
-                return feed, [], "robots.txt no lo permite"
+            if motivo := F.motivo_robots(feed["url"]):
+                return feed, [], motivo
             return feed, F.leer_feed(feed), None
         except Exception as e:  # una fuente caída no detiene el radar
             return feed, [], f"{type(e).__name__}: {str(e)[:120]}"
@@ -109,9 +110,9 @@ def recolectar_rss(feeds: list[dict], estado_fuentes: dict) -> list[dict]:
 
 def recolectar_bing(startups: list[dict], busquedas: list[dict], estado_fuentes: dict, nivel1: list[str]) -> list[dict]:
     ef = estado_fuentes.setdefault("Bing News (búsquedas)", {"tipo": "busqueda"})
-    if not F.permitido(F.BING + "test"):
-        ef["error"] = "robots.txt no lo permite"
-        log("  ✗ Bing News: robots.txt no lo permite; se omite")
+    if motivo := F.motivo_robots(F.BING + "test"):
+        ef["error"] = motivo
+        log(f"  ✗ Bing News: {motivo}; se omite")
         return []
     nivel1_norm = [n.lower() for n in nivel1]
     consultas = [(q, s["id"], s.get("reg") != "mu") for s in startups for q in s.get("bing", [])[:2]]
@@ -233,7 +234,8 @@ def agregar_agrupando(lista: list[dict], s: dict) -> bool:
             if not e.get("usd") and s.get("usd"):
                 e["usd"], e["conv"] = s["usd"], s.get("conv", False)
             if s.get("nivel", 3) < e.get("nivel", 3):  # gana el medio de mayor nivel
-                for k in ("id", "t", "u", "f", "d", "r", "i", "nivel"):
+                e.pop("fuente_fecha", None)  # era de la fecha que se reemplaza
+                for k in ("id", "t", "u", "f", "d", "fuente_fecha", "r", "i", "nivel", "o"):
                     if k in s:
                         e[k] = s[k]
                 if s["f"] in otras:
@@ -272,6 +274,28 @@ def agregar_ronda(rondas: list[dict], s: dict) -> bool:
     return True
 
 
+def comprobar_fechas(notas: list[dict], ahora: datetime) -> dict[str, tuple[str, str]]:
+    """Fecha de cada nota de Bing según su propio artículo: {dirección: (fecha, de dónde sale)}.
+    La que no alcanzó a leerse no aparece: queda guardada sin `fuente_fecha` y se revisa en la próxima corrida."""
+    por_url = {s["u"]: s for s in notas}
+    if not por_url:
+        return {}
+    log(f"comprobando en su página la fecha de {len(por_url)} notas de Bing…")
+    leidas = F.fechas_de_articulos(list(por_url))
+    fechas = {}
+    for u, s in por_url.items():
+        if u in leidas or F.fecha_en_url(u):
+            bing = datetime.fromisoformat(s["d"])
+            fecha, origen = F.fecha_real(bing, u, leidas.get(u))
+            fechas[u] = (min(fecha, ahora).astimezone(timezone.utc).isoformat(timespec="minutes"), origen)
+            if abs(fecha - bing) > timedelta(days=2):
+                log(f"  ✎ {bing:%d-%m-%Y} → {fecha:%d-%m-%Y}: {s['t'][:90]}")
+    n = Counter(origen for _, origen in fechas.values())
+    log(f"fechas: {n['articulo']} del artículo · {n['direccion']} de la dirección · {n['sin comprobar']} sin comprobar · "
+        f"{len(por_url) - len(fechas)} para la próxima corrida")
+    return fechas
+
+
 def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: dict, ahora: datetime) -> dict:
     startups = {s["id"]: s for s in cat["startups"]}
     compiladas = C.compilar_startups(cat["startups"])
@@ -290,7 +314,9 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
     nuevos_hoy = vistos_dict.get(hoy, "").split()
     stats = {"leidas": len(items), "nuevas": 0, "repetidas": 0, "excluidas": {}, "ajenas": 0, "viejas": 0, "del_catalogo": 0, "rondas": 0}
     limite = ahora - timedelta(days=RETENCION_SENAL)
+    lim_iso = limite.isoformat(timespec="minutes")
 
+    nuevas = []
     for it in items:
         fecha = it.get("fecha") or ahora
         if fecha > ahora + timedelta(hours=6):
@@ -315,7 +341,6 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
             continue
         vistos.add(sid)
         nuevos_hoy.append(sid)
-        stats["nuevas"] += 1
         if st:
             reg = startups[st[0]]["reg"]
             # una startup peruana en una nota global sigue siendo noticia de Perú; una global en prensa peruana, no
@@ -334,8 +359,37 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
             s["nom"] = C.nombre_en_ronda(it["titulo"])
         if not s["i"]:
             s.pop("i")
+        nuevas.append(s)
+
+    # la fecha de Bing puede ser falsa: se comprueba en las notas nuevas y en las ya guardadas que aún no se revisaron
+    guardadas = [(s, x) for x, lista in por_s.items() for s in lista] + [(s, None) for s in ultimas + rondas + fondos]
+    origenes = {s["id"]: s["o"] for s, _ in guardadas if "o" in s}
+    feeds = {f["nombre"] for f in conf.get("feeds", [])}
+    for s, _ in guardadas:  # las rondas y fondos de antes del 22-dic-2026 no dicen si vinieron de Bing
+        s.setdefault("o", origenes.get(s["id"], "rss" if s["f"] in feeds else "bing"))
+    por_revisar = [(s, x) for s, x in guardadas if s["o"] == "bing" and "fuente_fecha" not in s]
+    fechas = comprobar_fechas([s for s in nuevas if s["o"] == "bing"] + [s for s, _ in por_revisar], ahora)
+    for s, x in por_revisar:
+        if s["u"] not in fechas:
+            continue
+        antes = s["d"][:10]
+        s["d"], s["fuente_fecha"] = fechas[s["u"]]
+        if x and s["d"][:10] != antes and conteos.get(antes, {}).get(x):  # su conteo diario se muda con ella
+            conteos[antes][x] -= 1
+            if s["d"] >= lim_iso:
+                fila = conteos.setdefault(s["d"][:10], {})
+                fila[x] = fila.get(x, 0) + 1
+
+    for s in nuevas:
+        if s["o"] == "bing" and s["u"] in fechas:
+            s["d"], s["fuente_fecha"] = fechas[s["u"]]
+        if s["d"] < lim_iso:
+            stats["viejas"] += 1
+            continue
+        stats["nuevas"] += 1
+        st, tipo, reg, fecha = s["st"], s["tipo"], s["reg"], datetime.fromisoformat(s["d"])
         dia = fecha.astimezone(timezone.utc).date().isoformat()
-        h = C.huella(tn)
+        h = C.huella(C.normalizar(s["t"]))
         cercanos = [(fecha.astimezone(timezone.utc).date() + timedelta(days=k)).isoformat() for k in range(-3, 4)]
         for x in st:
             stats["del_catalogo"] += 1
@@ -350,13 +404,13 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
         if st or tipo in TIPOS_ECOSISTEMA:
             agregar_agrupando(ultimas, dict(s))
         if tipo == "ronda":
-            r = {k: s[k] for k in ("id", "t", "u", "f", "d", "reg", "sec", "st", "n") if k in s}
+            r = {k: s[k] for k in ("id", "t", "u", "f", "d", "fuente_fecha", "o", "reg", "sec", "st", "n") if k in s}
             r.update({k: s[k] for k in ("usd", "conv", "nom") if k in s})
             r["st"] = st[0] if st else None
             if agregar_ronda(rondas, r):
                 stats["rondas"] += 1
         if tipo == "fondo" and reg in ("pe", "la"):
-            agregar_ronda(fondos, {k: s[k] for k in ("id", "t", "u", "f", "d", "reg", "n", "nivel", "usd") if k in s})
+            agregar_ronda(fondos, {k: s[k] for k in ("id", "t", "u", "f", "d", "fuente_fecha", "o", "reg", "n", "nivel", "usd") if k in s})
 
     vistos_dict[hoy] = " ".join(nuevos_hoy)
     # podas
@@ -366,7 +420,6 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
         del conteos[d]
     for d in [d for d in huellas if d < (ahora.date() - timedelta(days=10)).isoformat()]:
         del huellas[d]
-    lim_iso = limite.isoformat(timespec="minutes")
     for x in list(por_s):
         lst = sorted([s for s in por_s[x] if s["d"] >= lim_iso], key=lambda s: -puntaje(s, ahora))
         por_s[x] = lst[:MAX_POR_STARTUP]
@@ -380,8 +433,13 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
 
 # ---------------------------------------------------------------- página
 
+def marca_fecha(s: dict) -> dict:
+    """De dónde sale la fecha de una nota de Bing; mientras no se comprueba en su artículo, no se da por buena."""
+    return {"fuente_fecha": s.get("fuente_fecha", "sin comprobar")} if s.get("o") == "bing" else {}
+
+
 def limpiar_para_pagina(s: dict, con_st: bool = False) -> dict:
-    o = {"t": s["t"], "u": s["u"], "f": s["f"], "d": s["d"], "tipo": s.get("tipo", "otro"), "reg": s.get("reg", "mu")}
+    o = {"t": s["t"], "u": s["u"], "f": s["f"], "d": s["d"], "tipo": s.get("tipo", "otro"), "reg": s.get("reg", "mu"), **marca_fecha(s)}
     for k in ("i", "usd", "conv"):
         if s.get(k):
             o[k] = s[k]
@@ -450,10 +508,10 @@ def datos_pagina(cat: dict, estado: dict, senales: dict, diario: dict, ahora: da
     hz = M.huecos(sectores, yc.get("por_sector", {}), latam_rondas, presencia_peru(cat, yc, rondas))
     corte90 = (hoy - timedelta(days=90)).isoformat()
     nombres = {s["id"]: s["nombre"] for s in startups}
-    fuera = [{**{k: r[k] for k in ("t", "u", "f", "d", "reg") if k in r}, **{k: r[k] for k in ("usd", "conv", "nom", "sec") if r.get(k)}}
+    fuera = [{**{k: r[k] for k in ("t", "u", "f", "d", "reg") if k in r}, **{k: r[k] for k in ("usd", "conv", "nom", "sec") if r.get(k)}, **marca_fecha(r)}
              for r in rondas if not r.get("st") and r.get("reg") in ("pe", "la") and r["d"][:10] >= corte90][:16]
     rondas_cat = [{"st": r["st"], "nombre": nombres.get(r["st"], ""), "t": r["t"], "u": r["u"], "f": r["f"], "d": r["d"], "reg": r.get("reg"),
-                   **({"usd": r["usd"], "conv": r.get("conv", False)} if r.get("usd") else {})}
+                   **({"usd": r["usd"], "conv": r.get("conv", False)} if r.get("usd") else {}), **marca_fecha(r)}
                   for r in rondas if r.get("st") and r["d"][:10] >= corte90][:12]
 
     ef = estado.get("fuentes", {})

@@ -5,6 +5,7 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
 ## Estado
 
 - **Corregido y subido a GitHub (22-dic-2026, con el sí de JP):** fechas falsas de Bing y permiso mal dado cuando falla `robots.txt`. 58 de 58 pruebas. Detalle en «Cambio del 22-dic-2026».
+- **Publicación con segundo intento (22-dic-2026):** 8 de 50 corridas no habían publicado la página; en 7, porque GitHub tardó en ver el paquete recién subido. Es una falla suya, conocida y sin arreglo oficial: https://github.com/actions/deploy-pages/issues/451. Ahora, si el primer intento falla, el robot espera 90 s y publica de nuevo. Se probó forzando la falla. Cuando GitHub la corrija, se puede quitar.
 - **Hecho y verificado (3-dic-2026):** código completo, 29 de 29 pruebas, corrida real con red: 19 feeds (18 o 19 responden), unas 230 noticias nuevas, ~45 rondas, Y Combinator leído. La página se revisó en el navegador (escritorio y 375 px, sin errores de consola) y pasó una revisión independiente de UX y accesibilidad; se aplicaron sus 8 hallazgos importantes.
 - **PUBLICADO (3-dic-2026, 19:27 Lima):** JP corrió `SUBIR_A_GITHUB.bat`. Repo público https://github.com/juanpradomts-dev/radar-startups y página https://juanpradomts-dev.github.io/radar-startups/ (Pages por Actions). Las 2 primeras ejecuciones terminaron bien; la página en línea mostró 67 startups, 95 noticias en 7 días y 19 rondas en 90 días.
 - Desde GitHub, Semana Económica no respondió (18 de 19 feeds). Si sigue así, revisar si bloquea las IP de GitHub.
@@ -15,6 +16,7 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
 1. `python -m unittest -v test_radar`
 2. `python radar.py --abrir` (o `--sin-red` para solo regenerar la página).
 3. Cambios de código: commit y `git push`; el robot vuelve a publicar solo.
+4. Si una corrida falla al publicar, lanza una nueva (`gh workflow run actualizar.yml`) en vez de repetirla con «Re-run». Repetirla sube un segundo paquete y vuelve a fallar, según cuentan en el aviso 451 de `deploy-pages`.
 
 ## Cambio del 22-dic-2026: fechas y permisos
 
@@ -77,7 +79,6 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
   - Mattilda y Solvento: su ronda es deuda, no capital.
 - Rondas recientes que los investigadores vieron en búsquedas pero no abrieron, así que no entraron: Plata, Zipline (US$1.500 M, nov-2026), OpenAI y Databricks. El radar ya las detecta en noticias.
 - Startups peruanas conocidas que no entraron por falta de fuente: Tumi Robotics, Fitia, Kashin y Keynua (las tres últimas están en Y Combinator). Pueden sumarse con fuente.
-- La publicación falla a veces por GitHub: 8 de 49 corridas hasta el 22-dic. En 7 de ellas, el paso `deploy-pages` no encontró el paquete que se acababa de subir. Los datos se guardan igual y la página se pone al día en la corrida siguiente. Arreglo posible: reintentar ese paso en `.github/workflows/actualizar.yml`.
-- Feeds caídos en el robot al 22-dic: Andina (404; su última lectura buena fue el 11-dic) y Semana Económica (403 desde el 20-dic, aunque desde esta PC responde). LAVCA dio 403 en las dos últimas corridas de ese día.
+- Feeds caídos en el robot al 22-dic: Andina (404; su última lectura buena fue el 11-dic) y Semana Económica (403 desde el 20-dic, aunque desde esta PC responde). LAVCA dio 403 en dos corridas de ese día y luego volvió a responder.
 - Ruido conocido y aceptado: notas de entradas de Joinnus (mencionan a la startup, pero no hablan de ella) y algunas rondas de otro país marcadas como de Perú cuando la nota habla de su llegada a Perú.
 - La aceleración se activa sola desde el 7-ene-2027, cuando haya 35 días de medición.

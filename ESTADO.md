@@ -54,15 +54,17 @@ Punto de entrada para retomar. Actualizado: 2026-12-23, America/Lima.
 - Con 20 notas nuevas, que es lo normal, el paso tarda unos 8 s.
 - Primera corrida en GitHub (22-dic, 17:09 en Lima): 163 s. De 340 notas revisadas, 252 (74 %) quedaron con fecha comprobada, igual que desde esta PC, y las dos falsas salieron. Ninguna fuente se omitió por `robots.txt`.
 - Tras dos pasadas quedaron revisadas 338 notas de Bing: 250 (74 %) con fecha comprobada y 88 sin comprobar.
-- Hora de Bing (23-dic), con notas reales: en 69 que declaran su hora, la de Bing coincidía (menos de 15 min) en 1; corregida, en 56. MSN no la muestra en la página, así que se comparó con la que da su propio servicio: coincide en 8 de 9.
+- Hora de Bing (23-dic), con notas reales: en 69 que declaran su hora, la de Bing coincidía (menos de 15 min) en 1; corregida, en 56. MSN no la muestra en la página, así que se comparó con la que da su propio servicio (`assets.msn.com/content/view/v2/Detail/<idioma>/<id>`): coincide (menos de 30 min) en 45 de 50, y ninguna tenía un día falso.
 - La corrección sobre los datos guardados: cambian las 128 fichas «sin comprobar» (114 en 8 h y 14 en 7 h), las otras 541 quedan igual y el total de noticias contadas es el mismo. Corrida real completa en una copia: 199 s y ninguna nota en el futuro.
 - 3 pruebas nuevas, 62 en total. Se rompió ese código de 15 maneras y las pruebas detectaron 14; la otra no tiene efecto visible (conteos de hace más de 100 días).
+- Primera corrida en GitHub con la hora corregida (23-dic, 16:09 en Lima): las 128 fichas corregidas, las otras 541 iguales y ninguna en el futuro. En la página publicada, una nota que saldría como «hace 13 h» dice «hace 5 h».
 
 **Límites**
 
 - MSN no dice la fecha y otros medios bloquean a los robots: esas notas siguen «sin comprobar».
 - La página aún no muestra esa marca; solo está en los datos.
 - En algunas notas Bing se equivoca además en 1 a 5 h, porque no toma en cuenta la zona horaria que declara el medio (pasa con El Comercio y Líbero). Si el artículo se pudo leer, manda su hora; en las «sin comprobar», ese error queda.
+- Bing no da lo mismo en todos los países. El 23-dic, desde esta PC aparecieron 25 notas ya publicadas que el robot, en Estados Unidos, no había visto (24 globales, 1 de Latinoamérica y ninguna de Perú). Por eso una corrida local puede traer muchas notas nuevas y la del robot, ninguna.
 - Si un medio empieza a bloquear al robot, se ve en el registro de la corrida: la línea «fechas: …» y las fuentes omitidas por `robots.txt`.
 - El lector de `robots.txt` de Python 3.12 no entiende comodines (`*` en medio de una regla). En 301 direcciones reales decidió lo mismo que la norma.
 

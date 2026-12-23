@@ -335,6 +335,27 @@ class Fechas(unittest.TestCase):
         ):
             self.assertEqual(F.fecha_real(dia(0), direccion, articulo), esperado, caso)
 
+    def test_la_hora_de_bing_es_la_del_pacifico(self):
+        """8 h de atraso, o 7 h en el horario de verano de EE. UU. (del segundo domingo de marzo al primero de noviembre)."""
+        for bing, real in (
+            ("2026-12-19T17:05", "2026-12-20T01:05"), ("2026-10-20T10:00", "2026-10-20T17:00"),
+            ("2026-11-01T01:59", "2026-11-01T08:59"), ("2026-11-01T02:00", "2026-11-01T10:00"),
+            ("2027-03-14T01:59", "2027-03-14T09:59"), ("2027-03-14T03:00", "2027-03-14T10:00"),
+            ("2027-11-07T01:59", "2027-11-07T08:59"), ("2027-11-07T02:00", "2027-11-07T10:00"),
+        ):
+            self.assertEqual(self.iso(F.de_pacifico_a_utc(datetime.fromisoformat(bing + "+00:00"))), real + "+00:00", bing)
+
+    def test_bing_news_entrega_la_hora_corregida(self):
+        nota = "<item><title>Yape crece</title><link>https://medio.pe/{}</link>{}</item>"
+        rss = "<rss><channel>" + "".join(nota.format(i, fecha) for i, fecha in enumerate((
+            "<pubDate>Sat, 19 Dec 2026 17:05:00 GMT</pubDate>",
+            "<pubDate>Sun, 20 Dec 2026 23:00:00 GMT</pubDate>",         # corregida, caería en el futuro
+            ""))) + "</channel></rss>"
+        with mock.patch.object(F, "http_get", return_value=rss.encode()), \
+                mock.patch.object(F, "ahora", return_value=datetime(2026, 12, 21, 3, tzinfo=timezone.utc)):
+            self.assertEqual([self.iso(n["fecha"]) for n in F.bing_news("yape")],
+                             ["2026-12-20T01:05+00:00", "2026-12-21T03:00+00:00", None])
+
 
 class LecturaDeArticulos(unittest.TestCase):
     """Visitas a las páginas de los medios, contra un servidor local de verdad (sin internet)."""
@@ -567,6 +588,28 @@ class FechasDeBing(unittest.TestCase):
         madrugada = self.AHORA.replace(hour=4)
         self.correr(self.nota("Duolingo lanza un curso de ajedrez", "https://medio.pe/2026/12/03/ajedrez", "2026-12-02T20:00+00:00"), ahora=madrugada)
         self.assertEqual([(s["d"], s["fuente_fecha"]) for s in self.senales["ultimas"]], [("2026-12-03T04:00+00:00", "direccion")])
+
+    def test_la_hora_de_las_guardadas_se_corrige_una_sola_vez(self):
+        """Hasta el 23-dic-2026 se guardaba la hora de Bing tal cual, 8 h atrasada. Las fechas que no son de Bing ya estaban bien."""
+        casos = (  # caso, origen, qué respalda la fecha, guardada, corregida
+            ("nadie más dice la fecha", "bing", "sin comprobar", "2026-11-28T17:05", "2026-11-29T01:05"),
+            ("no alcanzó el tiempo de leer su artículo", "bing", None, "2026-11-28T17:05", "2026-11-29T01:05"),
+            ("corregida, caería en el futuro", "bing", "sin comprobar", "2026-12-03T06:00", "2026-12-03T12:00"),
+            ("la dice el artículo", "bing", "articulo", "2026-11-28T17:05", "2026-11-28T17:05"),
+            ("la dice la dirección", "bing", "direccion", "2026-11-28T17:05", "2026-11-28T17:05"),
+            ("la dice el medio en su RSS", "rss", None, "2026-11-28T17:05", "2026-11-28T17:05"),
+        )
+        notas = [self.ANIME | {"id": caso, "u": f"https://medio.pe/{i}", "o": origen, "d": antes + "+00:00"} | ({"fuente_fecha": marca} if marca else {})
+                 for i, (caso, origen, marca, antes, _) in enumerate(casos)]
+        copia = lambda: [dict(s) for s in notas]
+        self.senales = {"por_startup": {"duolingo": copia()}, "ultimas": copia(), "rondas": copia(), "fondos": copia()}
+        self.estado["conteos"] = {"2026-11-28": {"duolingo": 5}, "2026-12-03": {"duolingo": 1}}
+        for corrida in (1, 2):
+            self.correr()
+            for nombre, lista in (("por_startup", self.senales["por_startup"]["duolingo"]), *((k, self.senales[k]) for k in ("ultimas", "rondas", "fondos"))):
+                self.assertEqual({s["id"]: s["d"] for s in lista}, {caso: despues + "+00:00" for caso, *_, despues in casos}, f"{nombre}, corrida {corrida}")
+                self.assertEqual({s["id"]: s.get("fuente_fecha") for s in lista}, {caso: marca for caso, _, marca, *_ in casos})
+            self.assertEqual(self.dias_contados("duolingo"), {"2026-11-28": 3, "2026-11-29": 2, "2026-12-03": 1})
 
 
 class Pagina(unittest.TestCase):

@@ -4,6 +4,7 @@ Punto de entrada para retomar. Actualizado: 2026-12-23, America/Lima.
 
 ## Estado
 
+- **Hora de Bing corregida (23-dic-2026, con el sí de JP):** las notas «sin comprobar» salían 7 u 8 h más viejas de lo que son. 62 de 62 pruebas. Detalle en «Cambio del 22-dic-2026».
 - **Buscador arriba, «Guardados» y filtro por sector en la web (23-dic-2026, con el sí de JP):** es el cambio de `plantilla.html` del 4-dic, hecho para la aplicación de escritorio. 59 de 59 pruebas y recorrido completo en 1340 y 375 px, sin errores.
   - Antes de subirlo se corrigieron dos defectos: buscar «fintech» no encontraba nada y el botón «Guardar» se estiraba en la ficha.
   - El filtro por región vuelve a funcionar. En la web no filtraba desde el 3-dic: `filter(coincide)` le pasaba el índice como segundo dato.
@@ -37,10 +38,11 @@ Punto de entrada para retomar. Actualizado: 2026-12-23, America/Lima.
   |---|---|
   | `articulo` | la declara la página (`datePublished` o `article:published_time`) |
   | `direccion` | la página no la dice, pero su dirección sí (`/2026/12/10/`) |
-  | `sin comprobar` | no se pudo saber: queda la fecha de Bing |
+  | `sin comprobar` | no se pudo saber: queda la fecha de Bing, con la hora ya corregida |
 
   Las notas de los feeds no llevan el campo: su fecha la pone el propio medio.
 - Si el artículo dice una fecha más de 2 días posterior a la de Bing, no se usa: el medio volvió a fechar una nota que ya existía (pasó con latamfintech.co).
+- Hora de Bing (desde el 23-dic-2026): Bing la rotula como GMT, pero es la del Pacífico de EE. UU. Llega 8 h atrasada, o 7 h en su horario de verano. `de_pacifico_a_utc`, en `fuentes.py`, la corrige al leerla. Las notas guardadas antes se corrigen una sola vez: lo recuerda `bing_en_utc`, en `datos/estado.json`.
 - Cada nota se revisa una sola vez. También las que ya estaban guardadas, así que los datos del robot se corrigen solos en las primeras corridas. Si una nota resulta tener más de 100 días, sale, y deja de contar en el impulso.
 - Para leer un artículo: primero su `robots.txt`, una petición a la vez por dominio, 1 s de pausa entre dos y 60 s como máximo para todo el paso. Lo que no alcanza queda para la corrida siguiente.
 - `robots.txt`: con un 4xx se puede leer; con un 5xx o sin respuesta, no. El registro dice la causa real en vez de «no lo permite».
@@ -52,12 +54,15 @@ Punto de entrada para retomar. Actualizado: 2026-12-23, America/Lima.
 - Con 20 notas nuevas, que es lo normal, el paso tarda unos 8 s.
 - Primera corrida en GitHub (22-dic, 17:09 en Lima): 163 s. De 340 notas revisadas, 252 (74 %) quedaron con fecha comprobada, igual que desde esta PC, y las dos falsas salieron. Ninguna fuente se omitió por `robots.txt`.
 - Tras dos pasadas quedaron revisadas 338 notas de Bing: 250 (74 %) con fecha comprobada y 88 sin comprobar.
+- Hora de Bing (23-dic), con notas reales: en 69 que declaran su hora, la de Bing coincidía (menos de 15 min) en 1; corregida, en 56. MSN no la muestra en la página, así que se comparó con la que da su propio servicio: coincide en 8 de 9.
+- La corrección sobre los datos guardados: cambian las 128 fichas «sin comprobar» (114 en 8 h y 14 en 7 h), las otras 541 quedan igual y el total de noticias contadas es el mismo. Corrida real completa en una copia: 199 s y ninguna nota en el futuro.
+- 3 pruebas nuevas, 62 en total. Se rompió ese código de 15 maneras y las pruebas detectaron 14; la otra no tiene efecto visible (conteos de hace más de 100 días).
 
 **Límites**
 
 - MSN no dice la fecha y otros medios bloquean a los robots: esas notas siguen «sin comprobar».
 - La página aún no muestra esa marca; solo está en los datos.
-- Bing rotula su hora como GMT, pero es la del Pacífico de EE. UU.: va 8 h atrasada (7 h en su horario de verano). Las notas comprobadas ya no arrastran ese atraso; las «sin comprobar», sí.
+- En algunas notas Bing se equivoca además en 1 a 5 h, porque no toma en cuenta la zona horaria que declara el medio (pasa con El Comercio y Líbero). Si el artículo se pudo leer, manda su hora; en las «sin comprobar», ese error queda.
 - Si un medio empieza a bloquear al robot, se ve en el registro de la corrida: la línea «fechas: …» y las fuentes omitidas por `robots.txt`.
 - El lector de `robots.txt` de Python 3.12 no entiende comodines (`*` en medio de una regla). En 301 direcciones reales decidió lo mismo que la norma.
 

@@ -144,6 +144,15 @@ def fecha_en_html(html: str) -> datetime | None:
     return None
 
 
+def de_pacifico_a_utc(d: datetime) -> datetime:
+    """Bing rotula como GMT la hora del Pacífico de EE. UU.: va 8 h atrasada, o 7 h en su horario de verano
+    (del segundo domingo de marzo al primero de noviembre, a las 2:00)."""
+    def domingo(mes: int, n: int) -> datetime:
+        uno = datetime(d.year, mes, 1, 2, tzinfo=timezone.utc)
+        return uno + timedelta(days=(6 - uno.weekday()) % 7 + 7 * (n - 1))
+    return d + timedelta(hours=7 if domingo(3, 2) <= d < domingo(11, 1) else 8)
+
+
 def fecha_real(bing: datetime, url: str, articulo: datetime | None) -> tuple[datetime, str]:
     """Fecha de una nota de Bing y de dónde sale. Manda la que declara el artículo y, si no hay, la de la dirección.
     Una fecha más de 2 días posterior a la de Bing no sirve: el medio volvió a fechar una nota que ya existía."""
@@ -330,8 +339,10 @@ def bing_news(consulta: str, local: bool = False) -> list[dict]:
                 fuente = hijo.text.strip()
             elif etiqueta == "image" and hijo.text:
                 imagen = hijo.text.strip()
+        fecha = parse_fecha(it.findtext("pubDate"))
         out.append({"titulo": limpiar_html(titulo, 300), "url": _url_real(link),
-                     "fecha": parse_fecha(it.findtext("pubDate")),  # puede ser falsa: radar.comprobar_fechas la revisa en el artículo
+                     # puede ser falsa: radar.comprobar_fechas la revisa en el artículo
+                     "fecha": fecha and min(de_pacifico_a_utc(fecha), ahora()),
                      "resumen": limpiar_html(it.findtext("description") or ""),
                      "imagen": imagen, "fuente": fuente or urllib.parse.urlsplit(_url_real(link)).netloc.removeprefix("www.")})
     return out

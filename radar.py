@@ -367,18 +367,28 @@ def procesar(items: list[dict], cat: dict, conf: dict, estado: dict, senales: di
     feeds = {f["nombre"] for f in conf.get("feeds", [])}
     for s, _ in guardadas:  # las rondas y fondos de antes del 22-dic-2026 no dicen si vinieron de Bing
         s.setdefault("o", origenes.get(s["id"], "rss" if s["f"] in feeds else "bing"))
+
+    def cambiar_fecha(s: dict, x: str | None, fecha: str):
+        """Corrige la fecha de una nota guardada; si es de una startup, su conteo diario se muda con ella."""
+        antes, s["d"] = s["d"][:10], fecha
+        if x and fecha[:10] != antes and conteos.get(antes, {}).get(x):
+            conteos[antes][x] -= 1
+            if fecha >= lim_iso:
+                fila = conteos.setdefault(fecha[:10], {})
+                fila[x] = fila.get(x, 0) + 1
+
+    if not estado.get("bing_en_utc"):  # hasta el 23-dic-2026 la hora de Bing se guardaba atrasada: se corrige una sola vez
+        for s, x in guardadas:
+            if s["o"] == "bing" and s.get("fuente_fecha", "sin comprobar") == "sin comprobar":
+                fecha = min(F.de_pacifico_a_utc(datetime.fromisoformat(s["d"])), ahora)
+                cambiar_fecha(s, x, fecha.isoformat(timespec="minutes"))
+        estado["bing_en_utc"] = True
     por_revisar = [(s, x) for s, x in guardadas if s["o"] == "bing" and "fuente_fecha" not in s]
     fechas = comprobar_fechas([s for s in nuevas if s["o"] == "bing"] + [s for s, _ in por_revisar], ahora)
     for s, x in por_revisar:
-        if s["u"] not in fechas:
-            continue
-        antes = s["d"][:10]
-        s["d"], s["fuente_fecha"] = fechas[s["u"]]
-        if x and s["d"][:10] != antes and conteos.get(antes, {}).get(x):  # su conteo diario se muda con ella
-            conteos[antes][x] -= 1
-            if s["d"] >= lim_iso:
-                fila = conteos.setdefault(s["d"][:10], {})
-                fila[x] = fila.get(x, 0) + 1
+        if s["u"] in fechas:
+            fecha, s["fuente_fecha"] = fechas[s["u"]]
+            cambiar_fecha(s, x, fecha)
 
     for s in nuevas:
         if s["o"] == "bing" and s["u"] in fechas:

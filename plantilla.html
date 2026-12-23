@@ -244,6 +244,14 @@ dialog.ficha::backdrop{background:rgba(13,41,96,.35);backdrop-filter:blur(4px)}
 .mini-not{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .mini-not li{font-size:14.5px}
 .mini-not a{font-weight:600}
+.entrada-radar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.entrada-radar .buscar{flex:1 1 240px;max-width:560px;margin:0}
+.entrada-radar input{min-height:44px;color:var(--tinta)}
+.entrada-radar button,.guardar-ficha{border:1px solid currentColor;border-radius:10px;min-height:44px;padding:6px 11px;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.entrada-radar button[aria-pressed="true"],.guardar-ficha[aria-pressed="true"]{background:#fff0e5;color:#783000;border-color:#f56200}
+.entrada-radar :is(input,button):focus-visible,.guardar-ficha:focus-visible{outline:2px solid #ffac76;outline-offset:2px}
+.guardar-ficha{color:var(--azul);margin-left:auto;align-self:start}
+.ficha-cab{grid-template-columns:minmax(0,1fr) auto auto}
 </style>
 </head>
 <body>
@@ -257,6 +265,11 @@ dialog.ficha::backdrop{background:rgba(13,41,96,.35);backdrop-filter:blur(4px)}
       <a href="#radar">Radar</a><a href="#decidir">Para decidir</a><a href="#ultimo">Lo último</a><a href="#todas">Todas</a><a href="#metodo">Cómo funciona</a>
     </nav>
     <p class="estado" id="estado"><span class="luz" id="luz"></span><span id="estado-txt">Cargando…</span></p>
+    <div class="entrada-radar" role="search" aria-label="Buscar y filtrar startups">
+      <label class="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="sr">Buscar startups</span><input id="f-buscar" type="search" placeholder="Buscar startups, sectores o inversionistas" autocomplete="off"></label>
+      <button id="ver-guardados" type="button" aria-pressed="false">Guardados <span id="cuenta-guardados">0</span></button>
+    </div>
   </div>
 </header>
 
@@ -270,8 +283,9 @@ dialog.ficha::backdrop{background:rgba(13,41,96,.35);backdrop-filter:blur(4px)}
         <label class="selector">¿Qué estudias?
           <select id="f-carrera"><option value="">Todas las carreras</option></select>
         </label>
-        <label class="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span class="sr">Buscar startup</span><input id="f-buscar" type="search" placeholder="Buscar startup o inversionista" autocomplete="off"></label>
+        <label class="selector">Sector
+          <select id="f-sector"><option value="">Todos los sectores</option></select>
+        </label>
       </div>
       <div class="resumen-filtro"><span id="resumen-filtro" aria-live="polite"></span><button class="btn-txt oculto" id="limpiar" type="button">Quitar filtros</button></div>
       <p class="lectura"><b>Rebanada</b> = sector · <b>del centro hacia afuera</b> = pre-semilla, semilla, Serie A y escala · <b>color</b> = región · <b>tamaño</b> = impulso</p>
@@ -380,6 +394,7 @@ dialog.ficha::backdrop{background:rgba(13,41,96,.35);backdrop-filter:blur(4px)}
 <dialog class="ficha" id="ficha" aria-labelledby="ficha-tit">
   <div class="ficha-cab">
     <div><h2 id="ficha-tit"></h2><div class="chips" id="ficha-chips"></div></div>
+    <button class="guardar-ficha" type="button" id="guardar-ficha" aria-pressed="false">Guardar</button>
     <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar ficha"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
   <div class="ficha-cuerpo" id="ficha-cuerpo"></div>
@@ -425,13 +440,20 @@ const pais = c => (CAT.paises || {})[c] || c;
 const tipoColor = t => `var(--t-${t || "otro"})`;
 
 /* ---------- estado de filtros ---------- */
-const F = {reg: "", carrera: "", sector: "", q: ""};
+const F = {reg: "", carrera: "", sector: "", q: "", guardados: false};
+const CLAVE_GUARDADOS = "radar-startups-guardados";
+let guardados = new Set();
+try {
+  const datos = JSON.parse(localStorage.getItem(CLAVE_GUARDADOS));
+  if (Array.isArray(datos)) guardados = new Set(datos.filter(id => Object.hasOwn(POR_ID, id)));
+} catch {}
 function coincide(s, sinRegion = false) {
+  if (F.guardados && !guardados.has(s.id)) return false;
   if (!sinRegion && F.reg && s.reg !== F.reg) return false;
   if (F.carrera && !(s.carreras || []).includes(F.carrera)) return false;
   if (F.sector && s.sector !== F.sector) return false;
   if (F.q) {
-    const t = norm([s.nombre, s.que_hace, pais(s.pais), CAT.sectores[s.sector].nombre, ...(s.rondas || []).flatMap(r => r.inversionistas || [])].join(" "));
+    const t = norm([s.nombre, s.que_hace, pais(s.pais), CAT.sectores[s.sector].nombre, CAT.sectores[s.sector].corto, ...(s.rondas || []).flatMap(r => r.inversionistas || [])].join(" "));
     if (!t.includes(norm(F.q))) return false;
   }
   return true;
@@ -542,12 +564,28 @@ function controles() {
   const sel = $("#f-carrera");
   Object.entries(CAT.carreras).forEach(([k, v]) => sel.insertAdjacentHTML("beforeend", `<option value="${k}">${esc(v)}</option>`));
   sel.onchange = () => { F.carrera = sel.value; aplicar(); };
+  const sector = $("#f-sector");
+  for (const k of SEC) sector.add(new Option(CAT.sectores[k].nombre, k));
+  sector.onchange = () => { F.sector = sector.value; aplicar(); };
   let t; $("#f-buscar").oninput = e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value.trim(); aplicar(); }, 160); };
-  $("#limpiar").onclick = () => { F.reg = F.carrera = F.sector = F.q = ""; sel.value = ""; $("#f-buscar").value = ""; aplicar(); };
+  $("#limpiar").onclick = () => {
+    clearTimeout(t);
+    Object.assign(F, {reg: "", carrera: "", sector: "", q: "", guardados: false});
+    sel.value = $("#f-buscar").value = "";
+    aplicar();
+  };
+  $("#ver-guardados").onclick = () => {
+    F.guardados = !F.guardados;
+    aplicar();
+    if (F.guardados) $("#todas").scrollIntoView({block:"start"});
+  };
 }
 
 function aplicar() {
-  const vis = D.startups.filter(coincide);
+  const vis = D.startups.filter(s => coincide(s));
+  $("#ver-guardados").setAttribute("aria-pressed", F.guardados);
+  $("#cuenta-guardados").textContent = guardados.size;
+  $("#f-sector").value = F.sector;
   const ids = new Set(vis.map(s => s.id));
   document.querySelectorAll(".punto").forEach(p => {
     const off = !ids.has(p.dataset.id);
@@ -564,7 +602,7 @@ function aplicar() {
   document.querySelectorAll(".sector-lbl").forEach(l => l.setAttribute("aria-pressed", l.dataset.sector === F.sector));
   document.querySelectorAll("#f-region .chip").forEach(b => b.setAttribute("aria-pressed", F.reg === b.dataset.reg));
   document.querySelectorAll(".sector-lbl").forEach(l => l.classList.toggle("activo", l.dataset.sector === F.sector));
-  const activos = [F.reg && REG[F.reg], F.carrera && CAT.carreras[F.carrera], F.sector && CAT.sectores[F.sector].nombre, F.q && `«${F.q}»`].filter(Boolean);
+  const activos = [F.reg && REG[F.reg], F.carrera && CAT.carreras[F.carrera], F.sector && CAT.sectores[F.sector].nombre, F.q && `«${F.q}»`, F.guardados && "guardadas"].filter(Boolean);
   $("#resumen-filtro").textContent = activos.length ? `Mostrando ${vis.length} de ${D.startups.length} · ${activos.join(" · ")}` : `${D.startups.length} startups en ${SEC.length} sectores`;
   $("#limpiar").classList.toggle("oculto", !activos.length);
   moviendo(vis);
@@ -578,7 +616,7 @@ function moviendo(vis) {
     : [["pe", 3], ["la", 2], ["mu", 2]].flatMap(([r, k]) => orden(vis.filter(s => s.reg === r)).slice(0, k));
   $("#mov-sub").textContent = F.reg ? "Las de más impulso con los filtros actuales." : "Las de más impulso de cada región, primero Perú. El impulso compara cada startup con las de su región.";
   $("#lista-mov").innerHTML = top.length ? top.map(s => `<li><button type="button" data-id="${s.id}"><span class="bola ${s.reg}"></span>
-    <span class="nom">${esc(s.nombre)}<span class="det">${esc(CAT.sectores[s.sector].corto || CAT.sectores[s.sector].nombre)} · ${esc(pais(s.pais))}${s.n30 ? ` · ${s.n30} ${s.n30 === 1 ? "noticia" : "noticias"} en 30 días` : ""}</span></span>
+    <span class="nom">${esc(s.nombre)}<span class="det">${esc(CAT.sectores[s.sector].corto || CAT.sectores[s.sector].nombre)} · ${esc(pais(s.pais))} · ${s.n30} ${s.n30 === 1 ? "noticia" : "noticias"} en 30 días${s.usd12 ? ` · ${usd(s.usd12)} en rondas de los últimos 12 meses` : ""}</span></span>
     <span class="medidor"><span class="sr">impulso </span>${s.impulso}</span></button></li>`).join("") : `<li class="vacio">Ninguna startup con estos filtros.</li>`;
 }
 $("#lista-mov").onclick = e => { const b = e.target.closest("[data-id]"); if (b) abrirFicha(b.dataset.id); };
@@ -686,9 +724,11 @@ function tabla(vis) {
   $("#cab-tabla").innerHTML = COLS.map(([k, t, , num]) => `<th scope="col" class="${num ? "num" : ""}" ${orden.col === k ? `aria-sort="${orden.desc ? "descending" : "ascending"}"` : ""}><button type="button" data-col="${k}">${t}${orden.col === k ? (orden.desc ? " ↓" : " ↑") : ""}</button></th>`).join("");
   const f = COLS.find(c => c[0] === orden.col)[2];
   const lst = [...vis].sort((a, b) => { const x = f(a), y = f(b); const c = typeof x === "string" ? x.localeCompare(y, "es") : x - y; return orden.desc ? -c : c; });
-  $("#cuerpo-tabla").innerHTML = lst.map(s => `<tr data-id="${s.id}"><td><span class="bola ${s.reg}"></span> <button type="button" class="nom btn-fila" data-id="${s.id}">${esc(s.nombre)}</button></td><td>${esc(pais(s.pais))}</td>
+  const vacio = F.guardados && !guardados.size ? "Todavía no guardaste startups. Abre una ficha y pulsa Guardar." : "Ninguna startup coincide con los filtros.";
+  $("#cuerpo-tabla").innerHTML = lst.length ? lst.map(s => `<tr data-id="${s.id}"><td><span class="bola ${s.reg}"></span> <button type="button" class="nom btn-fila" data-id="${s.id}">${esc(s.nombre)}</button></td><td>${esc(pais(s.pais))}</td>
     <td>${esc(CAT.sectores[s.sector].nombre)}</td><td>${esc(CAT.etapas[s.etapa].nombre)}</td><td class="num">${s.impulso ?? "—"}</td><td class="num">${s.n30}</td>
-    <td class="num">${s.usd12 ? usd(s.usd12) : s.rondas12 ? "no revelado" : "—"}</td></tr>`).join("");
+    <td class="num">${s.usd12 ? usd(s.usd12) : s.rondas12 ? "no revelado" : "—"}</td></tr>`).join("") : `<tr><td colspan="${COLS.length}"><div class="vacio">${vacio} <button type="button" class="btn-txt" id="tabla-limpiar">Quitar filtros</button></div></td></tr>`;
+  $("#tabla-limpiar")?.addEventListener("click", () => $("#limpiar").click());
 }
 $("#cab-tabla").onclick = e => { const b = e.target.closest("[data-col]"); if (!b) return; orden = {col: b.dataset.col, desc: orden.col === b.dataset.col ? !orden.desc : ["impulso", "n30", "usd12"].includes(b.dataset.col)}; aplicar(); $(`#cab-tabla [data-col="${orden.col}"]`).focus(); };
 $("#cuerpo-tabla").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) abrirFicha(tr.dataset.id); };
@@ -697,8 +737,11 @@ $("#cuerpo-tabla").onclick = e => { const tr = e.target.closest("tr[data-id]"); 
 /* ---------- ficha ---------- */
 const dlg = $("#ficha");
 let volverA = null;
+let abierta = null;
 function abrirFicha(id) {
   const s = POR_ID[id]; if (!s) return;
+  abierta = id;
+  actualizarGuardadoFicha();
   volverA = document.activeElement;
   $("#ficha-tit").textContent = s.nombre;
   const estado = s.estado === "adquirida" ? "Comprada por otra empresa" : null;
@@ -731,6 +774,19 @@ function abrirFicha(id) {
   history.replaceState(null, "", "#s=" + id);
 }
 function cerrarFicha() { if (dlg.open) dlg.close(); }
+function actualizarGuardadoFicha() {
+  const guardada = guardados.has(abierta);
+  const b = $("#guardar-ficha");
+  b.textContent = guardada ? "Guardada" : "Guardar";
+  b.setAttribute("aria-pressed", guardada);
+}
+$("#guardar-ficha").onclick = () => {
+  if (guardados.has(abierta)) guardados.delete(abierta);
+  else guardados.add(abierta);
+  try { localStorage.setItem(CLAVE_GUARDADOS, JSON.stringify([...guardados])); } catch {}
+  actualizarGuardadoFicha();
+  aplicar();
+};
 dlg.addEventListener("close", () => { history.replaceState(null, "", location.pathname + location.search); if (volverA && volverA.focus) volverA.focus(); });
 $("#cerrar").onclick = cerrarFicha;
 dlg.addEventListener("click", e => { if (e.target === dlg) cerrarFicha(); });

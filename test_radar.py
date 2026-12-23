@@ -605,6 +605,26 @@ class Pagina(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_buscador_y_region(self):
+        """El buscador reconoce cada sector por el nombre que se ve en el radar, y elegir una región sí filtra."""
+        html = (RAIZ / "plantilla.html").read_text(encoding="utf-8")
+        # filter(coincide) le pasa el índice como segundo dato y eso anula el filtro por región
+        self.assertNotIn(".filter(coincide)", html)
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("hace falta node")
+        partes = [re.search(p, html, re.S | re.M).group(0) for p in (r"^const norm = .*?;$", r"^const pais = .*?;$", r"^function coincide\(.*?^}")]
+        js = ("const CAT = " + json.dumps(R.cargar_catalogo(), ensure_ascii=False) + ";\n"
+              'const F = {reg: "", carrera: "", sector: "", q: "", guardados: false}, guardados = new Set();\n' + "\n".join(partes) + """
+const sinHallar = Object.entries(CAT.sectores).map(([sector, v]) => [sector, v.corto || v.nombre]).filter(([sector, visto]) => {
+  F.q = visto;
+  return !coincide({id: "x", nombre: "x", que_hace: "", pais: "PE", sector, rondas: []});
+});
+console.log(JSON.stringify(sinHallar));""")
+        r = subprocess.run([node, "-"], input=js, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout), [])
+
     def test_sector_yc(self):
         self.assertEqual(R.sector_yc({"industry": "Fintech", "subindustry": "Fintech -> Payments"}), "fintech")
         self.assertEqual(R.sector_yc({"industry": "B2B", "subindustry": "B2B -> Supply Chain and Logistics"}), "logistica")

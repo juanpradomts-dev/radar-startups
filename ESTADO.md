@@ -1,9 +1,13 @@
 # Radar de Startups: estado
 
-Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
+Punto de entrada para retomar. Actualizado: 2026-12-23, America/Lima.
 
 ## Estado
 
+- **Buscador arriba, «Guardados» y filtro por sector en la web (23-dic-2026, con el sí de JP):** es el cambio de `plantilla.html` del 4-dic, hecho para la aplicación de escritorio. 59 de 59 pruebas y recorrido completo en 1340 y 375 px, sin errores.
+  - Antes de subirlo se corrigieron dos defectos: buscar «fintech» no encontraba nada y el botón «Guardar» se estiraba en la ficha.
+  - El filtro por región vuelve a funcionar. En la web no filtraba desde el 3-dic: `filter(coincide)` le pasaba el índice como segundo dato.
+  - Lo guardado queda solo en ese navegador: no pasa a la aplicación ni a otros equipos.
 - **Corregido y subido a GitHub (22-dic-2026, con el sí de JP):** fechas falsas de Bing y permiso mal dado cuando falla `robots.txt`. 58 de 58 pruebas. Detalle en «Cambio del 22-dic-2026».
 - **Publicación con segundo intento (22-dic-2026):** 8 de 50 corridas no habían publicado la página; en 7, porque GitHub tardó en ver el paquete recién subido. Es una falla suya, conocida y sin arreglo oficial: https://github.com/actions/deploy-pages/issues/451. Ahora, si el primer intento falla, el robot espera 90 s y publica de nuevo. Se probó forzando la falla. Cuando GitHub la corrija, se puede quitar.
 - **Hecho y verificado (3-dic-2026):** código completo, 29 de 29 pruebas, corrida real con red: 19 feeds (18 o 19 responden), unas 230 noticias nuevas, ~45 rondas, Y Combinator leído. La página se revisó en el navegador (escritorio y 375 px, sin errores de consola) y pasó una revisión independiente de UX y accesibilidad; se aplicaron sus 8 hallazgos importantes.
@@ -59,8 +63,7 @@ Punto de entrada para retomar. Actualizado: 2026-12-22, America/Lima.
 
 **Para quien retome**
 
-- `plantilla.html` tiene en la PC de JP un cambio sin guardar de otra sesión, del 4-dic (buscador arriba, filtro por sector y «Guardados»). No se subió: JP lo decide aparte.
-- Mientras siga así, `git pull --rebase` se niega. Usa `git pull --ff-only` antes de guardar lo tuyo.
+- La aplicación de escritorio «Radar de Startups» usa la `plantilla.html` de esta carpeta: un cambio de diseño se ve ahí antes de subirlo.
 - No edites `datos/` a mano: la escribe el robot.
 
 ## Reglas del proyecto
